@@ -1,0 +1,251 @@
+order_id,customer_id,order_date,status,payment_method
+1,36,2026-10-01 09:36:14,Delivered,Cash on Delivery
+2,54,2026-10-26 17:40:31,Shipped,Net Banking
+3,51,2026-03-30 02:04:25,Shipped,UPI
+4,38,2026-09-23 20:25:19,Delivered,Net Banking
+5,9,2026-10-18 20:53:07,Delivered,UPI
+6,99,2026-08-05 04:21:04,Delivered,UPI
+7,43,2026-02-17 19:29:52,Shipped,Net Banking
+8,86,2026-06-27 16:26:37,Shipped,Net Banking
+9,41,2026-07-11 15:19:08,Delivered,Cash on Delivery
+10,81,2025-04-11 07:02:05,Delivered,Cash on Delivery
+11,68,2026-10-07 08:35:49,Cancelled,Credit Card
+12,74,2026-09-18 22:01:36,Delivered,Credit Card
+13,20,2026-04-26 11:55:58,Cancelled,Credit Card
+14,47,2026-08-17 05:01:20,Cancelled,Debit Card
+15,36,2026-10-29 01:30:30,Delivered,Debit Card
+16,64,2026-07-19 12:42:12,Cancelled,Cash on Delivery
+17,34,2026-10-09 00:06:22,Shipped,Debit Card
+18,97,2026-07-11 08:33:06,Delivered,Cash on Delivery
+19,79,2026-09-23 10:45:07,Processing,Cash on Delivery
+20,79,2026-10-11 19:43:34,Cancelled,Cash on Delivery
+21,52,2025-04-30 04:18:43,Cancelled,UPI
+22,51,2026-01-03 04:00:51,Processing,UPI
+23,93,2026-04-03 16:31:06,Delivered,Cash on Delivery
+24,22,2026-09-09 19:55:00,Delivered,Cash on Delivery
+25,34,2026-09-12 19:27:33,Delivered,Cash on Delivery
+26,59,2025-10-06 17:33:40,Cancelled,Credit Card
+27,11,2026-10-27 01:41:44,Shipped,Debit Card
+28,86,2025-11-13 15:44:52,Delivered,Debit Card
+29,80,2026-04-15 13:58:12,Cancelled,UPI
+30,66,2026-08-29 23:31:50,Delivered,Cash on Delivery
+31,82,2026-10-27 10:40:09,Delivered,Cash on Delivery
+32,48,2025-12-30 21:10:09,Cancelled,UPI
+33,35,2026-02-10 17:47:29,Delivered,Credit Card
+34,85,2026-09-11 19:03:58,Delivered,Debit Card
+35,30,2026-09-21 10:05:04,Processing,Cash on Delivery
+36,51,2026-10-19 20:35:44,Delivered,Credit Card
+37,9,2026-08-07 04:58:05,Delivered,Cash on Delivery
+38,59,2025-09-02 12:56:19,Shipped,Credit Card
+39,7,2026-03-16 07:45:06,Shipped,Debit Card
+40,26,2026-06-18 10:53:37,Shipped,UPI
+41,7,2026-10-28 15:55:08,Delivered,Debit Card
+42,48,2025-09-21 18:05:47,Shipped,Credit Card
+43,37,2025-07-28 11:12:00,Shipped,Net Banking
+44,65,2026-09-02 02:35:40,Delivered,UPI
+45,11,2026-06-24 14:39:42,Cancelled,Credit Card
+46,65,2025-03-30 23:36:47,Delivered,Cash on Delivery
+47,11,2026-07-08 18:10:01,Delivered,UPI
+48,1,2026-07-21 19:23:57,Delivered,UPI
+49,100,2025-11-29 22:02:51,Shipped,Credit Card
+50,54,2026-10-22 05:56:26,Delivered,Cash on Delivery
+51,48,2026-07-31 15:25:24,Cancelled,Credit Card
+52,84,2025-09-19 21:06:13,Delivered,Credit Card
+53,70,2026-07-15 01:25:52,Processing,Debit Card
+54,90,2026-10-07 11:49:58,Delivered,Credit Card
+55,91,2025-09-07 15:39:46,Delivered,UPI
+56,62,2026-03-08 00:56:22,Delivered,Credit Card
+57,94,2026-06-04 12:40:27,Shipped,Credit Card
+58,40,2025-05-23 09:08:13,Delivered,Net Banking
+59,42,2026-03-13 04:46:07,Delivered,Debit Card
+60,22,2026-10-04 03:02:35,Delivered,Cash on Delivery
+61,88,2026-05-14 08:37:40,Processing,Debit Card
+62,31,2026-07-05 11:29:18,Cancelled,Debit Card
+63,66,2026-04-16 02:23:05,Delivered,Debit Card
+64,29,2026-08-28 21:50:32,Delivered,Cash on Delivery
+65,27,2026-09-23 19:08:26,Delivered,Credit Card
+66,94,2025-07-16 11:25:29,Delivered,UPI
+67,100,2026-04-19 05:28:21,Delivered,Credit Card
+68,67,2026-07-16 23:57:58,Processing,Debit Card
+69,25,2026-07-11 21:54:21,Delivered,UPI
+70,87,2026-04-14 15:12:23,Delivered,Net Banking
+71,30,2026-08-03 06:38:36,Delivered,Cash on Delivery
+72,81,2025-07-30 00:09:30,Delivered,Net Banking
+73,79,2026-09-09 21:30:47,Delivered,Debit Card
+74,11,2026-09-24 09:34:20,Delivered,Debit Card
+75,89,2026-10-15 02:26:25,Delivered,Cash on Delivery
+76,25,2026-07-15 03:34:49,Delivered,Net Banking
+77,55,2026-03-09 23:40:58,Delivered,Credit Card
+78,85,2025-11-24 22:21:06,Shipped,Cash on Delivery
+79,72,2026-04-30 06:25:54,Delivered,Credit Card
+80,93,2026-06-01 02:38:17,Shipped,Credit Card
+81,70,2026-04-30 17:49:50,Processing,Net Banking
+82,58,2026-10-30 06:00:58,Delivered,Net Banking
+83,70,2026-10-15 01:41:50,Delivered,Credit Card
+84,7,2026-04-17 05:52:38,Delivered,Credit Card
+85,6,2025-07-14 07:21:46,Delivered,UPI
+86,13,2026-08-12 02:38:59,Shipped,Cash on Delivery
+87,26,2025-07-13 00:08:18,Delivered,UPI
+88,52,2025-06-28 13:37:15,Delivered,Cash on Delivery
+89,29,2026-10-22 15:00:32,Shipped,Net Banking
+90,80,2026-09-09 01:44:49,Delivered,Cash on Delivery
+91,42,2026-01-25 19:27:33,Delivered,Net Banking
+92,87,2026-03-29 15:50:25,Delivered,Debit Card
+93,41,2026-10-06 05:25:59,Delivered,Credit Card
+94,70,2026-07-20 09:57:17,Processing,Debit Card
+95,86,2026-03-03 01:08:12,Shipped,Cash on Delivery
+96,41,2026-07-23 20:52:11,Shipped,Net Banking
+97,55,2026-01-21 16:29:47,Delivered,UPI
+98,36,2026-10-10 18:53:15,Shipped,Net Banking
+99,71,2025-11-01 04:21:30,Shipped,Net Banking
+100,28,2026-10-16 11:30:29,Delivered,UPI
+101,14,2026-10-24 15:43:02,Delivered,Net Banking
+102,46,2026-03-17 05:15:33,Shipped,Net Banking
+103,3,2025-12-11 11:07:22,Delivered,Cash on Delivery
+104,10,2026-07-02 13:26:35,Delivered,Net Banking
+105,5,2026-03-01 23:52:58,Delivered,UPI
+106,16,2026-04-03 12:57:15,Delivered,Net Banking
+107,96,2025-12-02 04:39:24,Delivered,Credit Card
+108,16,2026-06-19 10:23:35,Processing,Net Banking
+109,16,2026-07-01 04:30:52,Delivered,UPI
+110,8,2026-03-17 21:55:16,Processing,Net Banking
+111,56,2026-05-03 12:41:12,Shipped,Debit Card
+112,28,2026-08-16 07:03:08,Shipped,Net Banking
+113,64,2026-08-10 01:14:22,Cancelled,Net Banking
+114,33,2026-01-15 19:25:17,Delivered,Cash on Delivery
+115,62,2026-07-06 21:52:00,Shipped,UPI
+116,44,2025-09-04 06:27:57,Delivered,Credit Card
+117,97,2026-07-03 22:58:39,Delivered,Credit Card
+118,37,2026-01-08 19:49:04,Delivered,Cash on Delivery
+119,52,2025-09-02 07:09:12,Delivered,Debit Card
+120,62,2026-07-14 06:21:08,Shipped,Cash on Delivery
+121,88,2026-09-25 11:47:14,Processing,Credit Card
+122,80,2025-11-04 23:06:24,Delivered,Debit Card
+123,100,2026-08-05 02:40:06,Cancelled,Net Banking
+124,21,2025-12-01 01:08:06,Processing,Credit Card
+125,89,2026-10-26 22:08:39,Delivered,Cash on Delivery
+126,92,2025-12-01 00:18:53,Delivered,Cash on Delivery
+127,87,2026-01-03 22:47:31,Shipped,Net Banking
+128,92,2026-03-07 21:58:15,Processing,Debit Card
+129,6,2026-06-01 06:27:44,Delivered,UPI
+130,82,2026-10-29 04:44:50,Delivered,Net Banking
+131,83,2025-10-26 19:57:42,Delivered,Cash on Delivery
+132,87,2026-04-02 21:21:01,Delivered,Cash on Delivery
+133,54,2026-10-26 20:49:43,Delivered,Cash on Delivery
+134,65,2025-11-08 08:11:34,Delivered,UPI
+135,11,2026-09-05 12:53:22,Shipped,Net Banking
+136,71,2026-06-02 00:42:13,Delivered,Debit Card
+137,5,2026-08-20 22:32:27,Delivered,Credit Card
+138,73,2025-11-10 18:12:02,Delivered,Debit Card
+139,87,2026-04-06 14:36:21,Delivered,Debit Card
+140,87,2025-12-22 22:36:54,Delivered,Credit Card
+141,95,2026-07-21 20:48:02,Delivered,Net Banking
+142,46,2025-12-20 15:57:46,Delivered,Net Banking
+143,65,2025-03-16 09:26:15,Processing,Credit Card
+144,46,2025-12-22 23:32:13,Shipped,Cash on Delivery
+145,73,2026-06-01 14:12:53,Delivered,Debit Card
+146,23,2026-08-19 11:11:54,Delivered,Net Banking
+147,31,2026-03-21 01:56:00,Shipped,UPI
+148,74,2026-08-08 09:30:28,Shipped,Cash on Delivery
+149,95,2026-10-17 00:23:43,Shipped,Credit Card
+150,100,2026-03-08 02:06:57,Shipped,Cash on Delivery
+151,63,2026-05-19 11:56:24,Delivered,UPI
+152,84,2025-08-17 18:36:50,Shipped,Debit Card
+153,92,2026-02-09 09:20:17,Processing,Cash on Delivery
+154,31,2026-03-08 12:46:00,Processing,UPI
+155,52,2025-10-29 21:49:18,Delivered,Credit Card
+156,95,2026-10-29 04:15:56,Delivered,UPI
+157,1,2026-07-06 05:07:02,Delivered,Net Banking
+158,23,2026-06-23 14:23:38,Cancelled,Debit Card
+159,64,2026-09-21 15:50:24,Delivered,UPI
+160,71,2026-04-16 23:24:36,Processing,UPI
+161,28,2026-06-17 23:18:40,Delivered,Debit Card
+162,84,2025-09-28 18:36:53,Processing,Net Banking
+163,100,2026-06-03 00:36:35,Delivered,Credit Card
+164,46,2026-07-27 21:27:29,Delivered,Net Banking
+165,18,2026-04-26 02:54:13,Cancelled,Debit Card
+166,79,2026-10-23 07:05:54,Processing,UPI
+167,70,2026-09-21 02:36:45,Shipped,Credit Card
+168,96,2025-09-28 01:26:38,Shipped,Credit Card
+169,59,2025-04-02 07:18:38,Shipped,Net Banking
+170,62,2026-10-09 14:43:17,Delivered,UPI
+171,59,2025-09-14 18:39:51,Delivered,Net Banking
+172,84,2026-09-04 21:47:01,Shipped,Debit Card
+173,29,2026-10-28 08:58:53,Delivered,Credit Card
+174,77,2026-06-20 06:53:46,Delivered,Credit Card
+175,82,2026-10-28 14:41:07,Delivered,UPI
+176,31,2026-01-25 10:30:44,Delivered,Cash on Delivery
+177,19,2026-05-30 02:47:18,Cancelled,Net Banking
+178,38,2026-09-27 12:08:43,Delivered,Net Banking
+179,36,2026-10-04 05:11:23,Delivered,Net Banking
+180,21,2025-08-31 11:32:41,Delivered,Net Banking
+181,70,2026-06-27 14:07:38,Delivered,UPI
+182,10,2025-09-14 19:27:37,Cancelled,Cash on Delivery
+183,87,2025-12-27 01:21:41,Cancelled,Debit Card
+184,76,2025-03-08 05:58:21,Delivered,Credit Card
+185,38,2026-10-02 09:16:24,Delivered,Debit Card
+186,17,2026-04-24 15:20:06,Delivered,Net Banking
+187,47,2026-10-01 15:12:12,Shipped,Debit Card
+188,53,2025-12-26 05:52:59,Delivered,Debit Card
+189,54,2026-10-29 10:02:49,Delivered,Net Banking
+190,97,2026-10-14 19:38:09,Processing,UPI
+191,81,2025-09-15 01:03:20,Shipped,Net Banking
+192,60,2026-10-28 22:11:32,Delivered,UPI
+193,26,2026-07-30 10:40:39,Delivered,UPI
+194,25,2026-09-29 08:12:19,Delivered,Net Banking
+195,72,2026-09-12 16:07:13,Delivered,Credit Card
+196,3,2026-03-22 14:11:46,Processing,Debit Card
+197,29,2026-10-01 02:55:14,Processing,Cash on Delivery
+198,34,2026-07-04 22:24:50,Delivered,Debit Card
+199,83,2025-07-10 14:54:37,Delivered,UPI
+200,87,2026-02-01 01:32:03,Delivered,UPI
+201,82,2026-10-27 22:25:25,Delivered,Debit Card
+202,69,2026-09-17 23:27:23,Shipped,Net Banking
+203,2,2025-10-03 07:28:24,Delivered,Credit Card
+204,38,2026-08-31 12:09:15,Cancelled,Cash on Delivery
+205,74,2026-07-28 12:10:29,Delivered,Debit Card
+206,58,2026-10-27 08:25:26,Delivered,Debit Card
+207,7,2026-07-22 08:54:58,Shipped,UPI
+208,15,2026-07-28 22:44:31,Delivered,Cash on Delivery
+209,33,2026-06-23 03:46:43,Delivered,Net Banking
+210,79,2026-10-10 00:35:50,Shipped,Cash on Delivery
+211,31,2026-06-21 01:08:07,Delivered,Debit Card
+212,9,2026-08-14 07:35:30,Cancelled,Credit Card
+213,88,2026-07-22 08:46:24,Shipped,Net Banking
+214,19,2025-11-16 03:14:11,Delivered,Net Banking
+215,78,2025-10-23 03:26:55,Delivered,UPI
+216,25,2026-09-23 01:41:34,Cancelled,Debit Card
+217,98,2026-07-04 11:43:58,Delivered,Net Banking
+218,75,2026-04-08 12:26:19,Cancelled,UPI
+219,77,2026-06-25 23:48:46,Delivered,Credit Card
+220,16,2026-05-25 07:58:10,Delivered,Debit Card
+221,7,2026-10-20 02:23:50,Delivered,UPI
+222,77,2026-07-31 19:13:35,Delivered,Cash on Delivery
+223,67,2026-04-18 22:59:30,Delivered,Net Banking
+224,59,2026-03-30 05:16:10,Processing,UPI
+225,81,2026-07-06 05:41:38,Delivered,Debit Card
+226,63,2025-06-16 04:47:34,Delivered,UPI
+227,48,2025-12-06 01:35:26,Delivered,Debit Card
+228,97,2026-07-05 14:54:14,Processing,UPI
+229,11,2026-08-18 14:33:36,Delivered,Credit Card
+230,14,2026-04-25 13:39:28,Delivered,Credit Card
+231,12,2026-08-15 23:56:28,Processing,Net Banking
+232,79,2026-10-29 07:49:08,Shipped,Cash on Delivery
+233,65,2025-08-30 08:18:22,Delivered,Debit Card
+234,35,2026-02-19 07:38:05,Delivered,Net Banking
+235,87,2026-04-09 16:55:17,Delivered,Credit Card
+236,26,2026-05-13 02:26:23,Cancelled,Cash on Delivery
+237,7,2026-05-18 13:41:30,Delivered,Net Banking
+238,32,2026-02-10 15:57:22,Shipped,Net Banking
+239,24,2026-01-31 07:39:04,Processing,Net Banking
+240,70,2026-07-04 16:52:15,Delivered,Debit Card
+241,75,2026-07-20 06:17:35,Delivered,UPI
+242,85,2026-09-23 23:00:45,Delivered,UPI
+243,8,2026-08-03 00:14:10,Delivered,Debit Card
+244,77,2026-07-12 16:25:45,Delivered,Debit Card
+245,52,2026-07-24 11:25:02,Shipped,Debit Card
+246,40,2026-09-29 00:02:04,Delivered,Credit Card
+247,100,2025-05-11 11:16:00,Cancelled,UPI
+248,9,2026-10-11 13:35:44,Delivered,Cash on Delivery
+249,89,2026-10-27 18:37:49,Processing,Debit Card
+250,34,2026-09-11 08:46:10,Shipped,Credit Card

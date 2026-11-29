@@ -1,0 +1,101 @@
+customer_id,full_name,email,city,state,country,signup_date
+1,Aryan Maharaj,customer1@shopsphere.example,Rajahmundry,Chhattisgarh,India,2026-05-12
+2,Gagan Sami,customer2@shopsphere.example,Ludhiana,Assam,India,2025-03-28
+3,Viraj Tiwari,customer3@shopsphere.example,Kishanganj,Gujarat,India,2025-01-20
+4,Thomas Sen,customer4@shopsphere.example,Chennai,Tripura,India,2026-07-30
+5,Pahal Oak,customer5@shopsphere.example,Bhatpara,Gujarat,India,2025-08-02
+6,Harsh Chanda,customer6@shopsphere.example,Jalandhar,Kerala,India,2025-07-10
+7,Aishani Bassi,customer7@shopsphere.example,Jorhat,Bihar,India,2025-06-23
+8,Farhan Memon,customer8@shopsphere.example,Gangtok,Gujarat,India,2025-04-19
+9,Chakradev Kari,customer9@shopsphere.example,Vijayawada,West Bengal,India,2026-07-27
+10,Harrison Rai,customer10@shopsphere.example,Malda,Rajasthan,India,2025-03-21
+11,Nicholas Prabhakar,customer11@shopsphere.example,Bhagalpur,Sikkim,India,2026-06-10
+12,Ekbal Garg,customer12@shopsphere.example,Ujjain,Manipur,India,2026-07-30
+13,Anamika Kanda,customer13@shopsphere.example,Pimpri-Chinchwad,Haryana,India,2026-02-28
+14,Diya Rattan,customer14@shopsphere.example,Amritsar,Gujarat,India,2025-03-09
+15,Simon Tata,customer15@shopsphere.example,Berhampore,Chhattisgarh,India,2026-04-04
+16,Liam Koshy,customer16@shopsphere.example,Bhimavaram,Maharashtra,India,2025-11-24
+17,Janaki Kanda,customer17@shopsphere.example,Danapur,Meghalaya,India,2025-01-25
+18,Champak Choudhary,customer18@shopsphere.example,Kozhikode,Uttar Pradesh,India,2025-01-24
+19,Devansh Rajan,customer19@shopsphere.example,Kavali,Manipur,India,2025-03-14
+20,Advay Contractor,customer20@shopsphere.example,Mau,Bihar,India,2025-06-19
+21,Radhika Dugar,customer21@shopsphere.example,Delhi,Telangana,India,2025-06-30
+22,Xiti Gokhale,customer22@shopsphere.example,Bihar Sharif,Uttarakhand,India,2026-01-28
+23,Michael Prakash,customer23@shopsphere.example,Panvel,Tripura,India,2026-04-13
+24,Ekiya Suresh,customer24@shopsphere.example,Gorakhpur,Kerala,India,2025-01-21
+25,Wriddhish Bhardwaj,customer25@shopsphere.example,Tezpur,Assam,India,2026-03-12
+26,Vedika Biswas,customer26@shopsphere.example,Warangal,Sikkim,India,2025-06-04
+27,Noah Lanka,customer27@shopsphere.example,Rajpur Sonarpur,Nagaland,India,2026-07-11
+28,Devika Rastogi,customer28@shopsphere.example,Bahraich,Mizoram,India,2026-05-20
+29,Jai Kota,customer29@shopsphere.example,Rajkot,Karnataka,India,2026-06-29
+30,Victor Kannan,customer30@shopsphere.example,Madurai,Tamil Nadu,India,2026-02-28
+31,Veer Bir,customer31@shopsphere.example,Bathinda,Assam,India,2025-11-22
+32,Arya Sunder,customer32@shopsphere.example,Panvel,Chhattisgarh,India,2025-06-21
+33,Xavier Solanki,customer33@shopsphere.example,Jhansi,Bihar,India,2025-12-15
+34,Raagini Pandya,customer34@shopsphere.example,Bulandshahr,Manipur,India,2026-04-03
+35,Guneet Bhat,customer35@shopsphere.example,Sonipat,Uttar Pradesh,India,2025-08-05
+36,Yuvraj Handa,customer36@shopsphere.example,Jorhat,Manipur,India,2026-09-21
+37,Pahal Goswami,customer37@shopsphere.example,Surendranagar Dudhrej,Haryana,India,2025-01-06
+38,Saanvi Chaudhari,customer38@shopsphere.example,Panvel,Uttarakhand,India,2026-08-13
+39,Girik Khalsa,customer39@shopsphere.example,Vellore,Meghalaya,India,2026-09-18
+40,Tanay Rattan,customer40@shopsphere.example,Dehradun,Madhya Pradesh,India,2025-05-05
+41,Madhavi Lanka,customer41@shopsphere.example,Baranagar,Maharashtra,India,2026-06-27
+42,Mohammed Gupta,customer42@shopsphere.example,Bellary,Arunachal Pradesh,India,2025-11-25
+43,Dipta Bhandari,customer43@shopsphere.example,Bhimavaram,Meghalaya,India,2025-09-22
+44,Dakshesh Trivedi,customer44@shopsphere.example,Gaya,Assam,India,2025-08-04
+45,Wahab Raval,customer45@shopsphere.example,Jehanabad,Haryana,India,2025-05-01
+46,Finn Saini,customer46@shopsphere.example,Bhilwara,Gujarat,India,2025-06-17
+47,William Lanka,customer47@shopsphere.example,Mira-Bhayandar,Sikkim,India,2026-08-17
+48,Tanvi Mutti,customer48@shopsphere.example,Bangalore,Manipur,India,2025-09-19
+49,Ethan Yogi,customer49@shopsphere.example,Guna,Himachal Pradesh,India,2025-03-21
+50,Ikshita Biswas,customer50@shopsphere.example,Uluberia,Jharkhand,India,2025-03-14
+51,Raksha Mittal,customer51@shopsphere.example,Begusarai,Jharkhand,India,2025-10-23
+52,Krish Lalla,customer52@shopsphere.example,Aligarh,Telangana,India,2025-03-17
+53,Anita Manda,customer53@shopsphere.example,Tiruvottiyur,Gujarat,India,2025-10-06
+54,Yashasvi Suresh,customer54@shopsphere.example,Faridabad,Assam,India,2026-10-21
+55,Aradhana Basu,customer55@shopsphere.example,Thoothukudi,Tripura,India,2025-09-25
+56,Adweta Edwin,customer56@shopsphere.example,Suryapet,Tamil Nadu,India,2026-04-14
+57,Aditya Choudhury,customer57@shopsphere.example,Jalgaon,Nagaland,India,2025-07-25
+58,Kala Divan,customer58@shopsphere.example,Warangal,Arunachal Pradesh,India,2026-09-19
+59,Janya Baral,customer59@shopsphere.example,Bhagalpur,Sikkim,India,2025-02-03
+60,Harshil Pandya,customer60@shopsphere.example,Udupi,Telangana,India,2026-07-21
+61,Warjas Gaba,customer61@shopsphere.example,Haridwar,Andhra Pradesh,India,2025-12-23
+62,Gaurangi Sabharwal,customer62@shopsphere.example,Shimoga,Goa,India,2026-02-21
+63,Lavanya Barad,customer63@shopsphere.example,Korba,Gujarat,India,2025-04-07
+64,Inaya Mody,customer64@shopsphere.example,Rajahmundry,Andhra Pradesh,India,2025-10-22
+65,Mohini Narasimhan,customer65@shopsphere.example,Coimbatore,Tripura,India,2025-03-03
+66,Indali Upadhyay,customer66@shopsphere.example,Jorhat,Karnataka,India,2026-03-05
+67,Jack Lal,customer67@shopsphere.example,Amaravati,Himachal Pradesh,India,2025-08-16
+68,Ikbal Saraf,customer68@shopsphere.example,Satara,Maharashtra,India,2026-10-07
+69,Lekha Gupta,customer69@shopsphere.example,Varanasi,Tamil Nadu,India,2026-05-04
+70,Aarav Venkatesh,customer70@shopsphere.example,Bharatpur,Maharashtra,India,2026-04-26
+71,Ganga Murthy,customer71@shopsphere.example,Dewas,Mizoram,India,2025-10-08
+72,Nilima Narain,customer72@shopsphere.example,Sagar,Nagaland,India,2026-03-25
+73,Rehaan Salvi,customer73@shopsphere.example,Akola,Punjab,India,2025-05-30
+74,Nidra Acharya,customer74@shopsphere.example,Baranagar,Gujarat,India,2026-07-02
+75,Ekanta Shroff,customer75@shopsphere.example,Mango,Sikkim,India,2025-02-24
+76,Yasti Solanki,customer76@shopsphere.example,Guwahati,Jharkhand,India,2025-02-05
+77,Girik Keer,customer77@shopsphere.example,Kamarhati,Uttar Pradesh,India,2026-05-29
+78,Manan Bakshi,customer78@shopsphere.example,Sambalpur,Meghalaya,India,2025-06-27
+79,Tamanna Sachdeva,customer79@shopsphere.example,Yamunanagar,Meghalaya,India,2026-08-24
+80,Yagnesh Divan,customer80@shopsphere.example,Aligarh,Tripura,India,2025-08-13
+81,Theodore Goda,customer81@shopsphere.example,Dhanbad,Nagaland,India,2025-03-03
+82,Jairaj Shan,customer82@shopsphere.example,Madhyamgram,Sikkim,India,2026-10-27
+83,Saanvi Thaman,customer83@shopsphere.example,Motihari,Manipur,India,2025-06-30
+84,Vaishnavi Sengupta,customer84@shopsphere.example,Shahjahanpur,Uttarakhand,India,2025-03-20
+85,Vedhika Khare,customer85@shopsphere.example,Gandhidham,Assam,India,2025-10-23
+86,Wahab Magar,customer86@shopsphere.example,Imphal,Nagaland,India,2025-08-04
+87,Lakshit Dora,customer87@shopsphere.example,Yamunanagar,Tamil Nadu,India,2025-12-19
+88,Tanish Bhatt,customer88@shopsphere.example,Vellore,Karnataka,India,2026-05-09
+89,Ojasvi Bhatia,customer89@shopsphere.example,Bidar,Madhya Pradesh,India,2026-10-10
+90,Lajita Sood,customer90@shopsphere.example,Nagercoil,Jharkhand,India,2025-10-11
+91,Oni Yohannan,customer91@shopsphere.example,Morbi,Haryana,India,2025-05-07
+92,Rajata Sunder,customer92@shopsphere.example,Pali,Karnataka,India,2025-10-15
+93,Noah Sibal,customer93@shopsphere.example,Deoghar,Andhra Pradesh,India,2025-10-03
+94,Avi Chacko,customer94@shopsphere.example,Bhavnagar,West Bengal,India,2025-06-12
+95,Qabil Bedi,customer95@shopsphere.example,Nadiad,Karnataka,India,2026-06-05
+96,Suhani Narain,customer96@shopsphere.example,Nadiad,Himachal Pradesh,India,2025-07-27
+97,Zayyan Bumb,customer97@shopsphere.example,Surat,Telangana,India,2026-06-30
+98,Inaya Kapur,customer98@shopsphere.example,Thane,Tripura,India,2026-06-15
+99,Yug Iyengar,customer99@shopsphere.example,Jamnagar,Haryana,India,2026-05-19
+100,Urvashi Contractor,customer100@shopsphere.example,Kirari Suleman Nagar,Tamil Nadu,India,2025-02-25

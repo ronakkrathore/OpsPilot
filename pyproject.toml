@@ -3,7 +3,11 @@ name = "opspilot"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "faker>=40.63.0",
     "mcp>=2.3.0",
+    "pandas>=3.1.1",
+    "psycopg[binary]>=3.3.9",
+    "sqlalchemy>=2.1.9",
 ]
 
 [build-system]
@@ -16,4 +20,13 @@ packages = ["src/opspilot"]
 [dependency-groups]
 dev = [
     "hatchling>=1.33.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
 ]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+asyncio_default_test_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["src"]
