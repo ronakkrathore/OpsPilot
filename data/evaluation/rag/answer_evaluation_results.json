@@ -1,0 +1,2383 @@
+{
+  "total_questions": 60,
+  "answerable_questions": 57,
+  "unanswerable_questions": 3,
+  "generated_answers": 60,
+  "citation_metrics": {
+    "total_citations": 106,
+    "valid_citations": 106,
+    "invalid_citations": 0,
+    "questions_without_citations": 22,
+    "citation_validity": 1.0
+  },
+  "abstention_metrics": {
+    "true_abstentions": 3,
+    "false_abstentions": 0,
+    "missed_abstentions": 0,
+    "correct_answers": 57,
+    "total_questions": 60,
+    "accuracy": 1.0
+  },
+  "completeness_metrics": {
+    "evaluated_questions": 57,
+    "total_required_facts": 164,
+    "matched_facts": 137,
+    "missing_facts": 27,
+    "average_completeness": 0.8236842105263158,
+    "fact_coverage": 0.8353658536585366
+  },
+  "question_results": [
+    {
+      "question_id": "RAG-001",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 3
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 6
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 3
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 6
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "The CEO and Board-designated approval authority must approve commitments exceeding ₹10,00,000"
+        ],
+        "missing_facts": [
+          "Board-designated approval must be documented before the commitment is made"
+        ],
+        "completeness": 0.5,
+        "is_complete": false
+      },
+      "question": "Who must approve a financial commitment exceeding ₹10,00,000?",
+      "expected_answer": "The CEO and Board-designated approval authority must approve the commitment. Board-designated approval must be documented before the commitment is made.",
+      "generated_answer": "A financial commitment that exceeds ₹10,00,000 must be approved by the **Chief Executive Officer (CEO) together with a Board‑designated approver**【FIN‑GOV‑001, p.3】【PROC‑POL‑001, p.4】【PROC‑SOP‑002, p.6】."
+    },
+    {
+      "question_id": "RAG-002",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 3
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 3
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "The CTO is the Functional Executive for Information Technology",
+          "The relevant Functional Executive is the minimum approval authority for a ₹1,50,000 IT commitment"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "Which functional executive approves a ₹1,50,000 commitment for the IT department?",
+      "expected_answer": "The CTO is the relevant Functional Executive for Information Technology and is the minimum approval authority for a commitment of ₹1,50,000.",
+      "generated_answer": "A ₹1,50,000 commitment falls in the **₹50,001 – ₹2,00,000** band, which requires approval by the **Relevant Functional Executive**. For the Information Technology department, the relevant functional executive is the **Chief Technology Officer (CTO)**【FIN‑GOV‑001, p.3】."
+    },
+    {
+      "question_id": "RAG-003",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Both the Department Head and Finance Manager must approve a ₹30,000 expense claim"
+        ],
+        "missing_facts": [
+          "The claim must include an itemised description, business purpose, date, amount, and supporting receipt or invoice"
+        ],
+        "completeness": 0.5,
+        "is_complete": false
+      },
+      "question": "What approvals are required for an employee expense claim of ₹30,000?",
+      "expected_answer": "The claim requires approval from both the Department Head and Finance Manager. The employee must also provide an itemised description, business purpose, date, amount, and supporting receipt or invoice.",
+      "generated_answer": "For a claim of **₹30,000** (which falls in the ₹25,001 – ₹50,000 bracket), the required approvals are:\n\n* **Department Head**  \n* **Finance Manager**\n\nThe employee who submitted the claim must not approve it themselves; the claim must be routed to these two independent approvers.  \n\n**Sources**  \n- FIN‑GOV‑001, Section 6.2: “₹25,001–₹50,000 — Department Head and Finance Manager”【Source 1】  \n- FIN‑POL‑001, Section 9: “Expense Claim Value — ₹25,001–₹50,000 → Department Head and Finance Manager”【Source 2】"
+    },
+    {
+      "question_id": "RAG-004",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 4
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 4
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "At least two comparable quotations are required for a ₹80,000 procurement commitment"
+        ],
+        "missing_facts": [
+          "A quotation exception needs a documented business reason",
+          "A quotation exception must be approved by the authority required for the underlying commitment"
+        ],
+        "completeness": 0.3333333333333333,
+        "is_complete": false
+      },
+      "question": "How many quotations are required for a procurement commitment of ₹80,000?",
+      "expected_answer": "At least two comparable quotations are required. Any quotation exception must have a documented business reason and approval from the same authority required for the underlying commitment.",
+      "generated_answer": "For a procurement commitment of ₹80,000 (which falls in the ₹25,001 – ₹1,00,000 range), the policy requires **at least two comparable quotations**. 【FIN-GOV-001, p. 4】 【PROC-POL-001, p. 4】"
+    },
+    {
+      "question_id": "RAG-005",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 4
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 4
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Quotation requirements do not replace financial approval",
+          "The applicable financial approval threshold must still be followed"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "Does obtaining the required number of procurement quotations replace financial approval?",
+      "expected_answer": "No. Quotation requirements do not replace financial approval. The applicable approval threshold in the Standard Financial Approval Limits section must still be followed.",
+      "generated_answer": "No. The required number of quotations is a **sourcing requirement only**; it does **not** substitute the financial‑approval step. The financial approval thresholds in the Financial Approval Matrix must still be met, even when the appropriate quotations have been obtained【FIN‑GOV‑001, p.4】. Both the financial‑approval matrix and the procurement policy state that quotation counts “do not replace financial approval” and that sourcing expectations “do not replace the applicable approval requirements”【FIN‑GOV‑001, p.4】【PROC‑POL‑001, p.4】."
+    },
+    {
+      "question_id": "RAG-006",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 9
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 9
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "The responsible executive may authorise necessary emergency action up to ₹2,00,000 when normal prior approval is impracticable",
+          "The CFO must be notified as soon as practicable and within one business day after commitment",
+          "Supporting emergency documentation must be submitted within two business days"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What is the approval and notification process for emergency expenditure of ₹1,80,000?",
+      "expected_answer": "The responsible executive may authorise necessary emergency action up to ₹2,00,000 when normal prior approval is impracticable. The CFO must be notified as soon as practicable and no later than one business day after the commitment. Supporting documentation must be submitted within two business days.",
+      "generated_answer": "**Approval authority**\n\n- Because the amount (₹1,80,000) is **below the ₹2,00,000 emergency‑expenditure threshold**, the **responsible Functional/Executive** may authorise the purchase directly. No CEO approval is required.  \n\n**Notification requirement**\n\n- The **Chief Financial Officer (CFO) must be notified** of the emergency approval **as soon as practicable and no later than one business day** after the commitment is made.  \n\n**Documentation & follow‑up**\n\n- Within **two business days** the requester must submit a written incident summary that includes:\n  - Business justification  \n  - Supplier details  \n  - Supporting invoices or receipts  \n\n- Finance will record the event and later review the expenditure.  \n\n**Sources**\n\n- FIN‑GOV‑001, Section 10 – Emergency Expenditure: responsible executive may authorise up to ₹2,00,000; CFO notification within one business day; written incident summary, justification, supplier details, and invoices/receipts required within two business days【FIN-GOV-001, p.4】.  \n- PROC‑SOP‑002, Section 17 – Emergency and Retrospective Purchases: mirrors the same limits and CFO notification requirement【PROC-SOP-002, p.9】."
+    },
+    {
+      "question_id": "RAG-007",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Finance must place an invoice with a quantity or price mismatch on hold until the discrepancy is resolved"
+        ],
+        "missing_facts": [
+          "Invoice verification must include the relevant purchase order, contract, or approved expense claim and receiving or service acceptance evidence"
+        ],
+        "completeness": 0.5,
+        "is_complete": false
+      },
+      "question": "What should Finance do when an invoice contains a mismatch in quantity or price?",
+      "expected_answer": "Finance must place the invoice on hold until the discrepancy is resolved. Invoice verification must include the relevant purchase order, contract, or approved expense claim, along with appropriate receiving or service acceptance evidence.",
+      "generated_answer": "When Finance identifies a **price or quantity mismatch** on an invoice, it must:\n\n1. **Place the invoice on hold** until the discrepancy is resolved or an authorised exception is documented.  \n2. **Record the discrepancy**, including the responsible owner, supporting communications, and the resolution.  \n3. **Escalate the issue for verification**:  \n   * **Price mismatch** – refer the invoice to **Procurement and the requesting department** to confirm the agreed commercial terms and any authorised changes.  \n   * **Quantity mismatch** – refer to **goods‑receiving personnel or the service owner** to confirm the actual receipt or delivery.  \n\nThese steps ensure the invoice is only processed after the mismatch is clarified and any necessary approvals are obtained.  \n\n**Sources**  \n- Discrepancy and Exception Management: hold invoice, record discrepancy, and refer to Procurement/requesting department for price mismatches and to goods‑receiving/service owner for quantity mismatches【Source 1】.  \n- Invoice Verification and Payment Controls: invoices with mismatched quantities or prices must be placed on hold until resolved【Source 3】."
+    },
+    {
+      "question_id": "RAG-008",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 5
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 5
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Delegation must be in writing, for a defined period, and to an employee with appropriate responsibility and seniority",
+          "A delegate cannot exceed the delegator’s approval limit",
+          "Delegation cannot permit self-approval or override segregation-of-duties requirements",
+          "The delegation record must identify the delegate, scope, financial limit, start and end dates, and authorising executive"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "Can an approver delegate their financial approval authority to another employee, and what restrictions apply?",
+      "expected_answer": "Yes. Delegation must be in writing, for a defined period, and to an employee with appropriate responsibility and seniority. The delegate's authority cannot exceed the delegator's own limit. Delegation cannot permit self-approval or override segregation-of-duties requirements. The record must identify the delegate, scope, financial limit, start date, end date, and authorising executive.",
+      "generated_answer": "Yes. An approver may delegate their financial‑approval authority, but only under strict conditions:\n\n* **Written delegation** – the delegation must be documented in writing.  \n* **Defined period** – it must specify a start and end date.  \n* **Appropriate recipient** – the delegate must be an employee with suitable responsibility and seniority.  \n* **Limit not exceeded** – the delegated authority cannot be greater than the delegator’s own approval limit.  \n* **No self‑approval** – the delegation does not allow the delegator to approve their own requests, and it must not override segregation‑of‑duties requirements.  \n* **Record‑keeping** – the delegation record must identify the delegate, the scope of authority, the financial limit, the start and end dates, and the authorising executive. The CFO maintains a central delegation register.  \n\nThese restrictions are outlined in the Financial Governance document’s “Delegation and Absence” section【FIN‑GOV‑001, p.5】."
+    },
+    {
+      "question_id": "RAG-009",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 2
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 5
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 2
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 5
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Supplier evaluation considers total cost and relevant commercial terms",
+          "Supplier evaluation considers quality, delivery capability, and reliability",
+          "Supplier evaluation considers supplier capability and financial stability",
+          "Supplier evaluation considers compliance and security and privacy risks",
+          "Supplier evaluation considers warranty and support",
+          "Supplier selection must not be based solely on lowest price"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What factors should Northstar consider when selecting a procurement supplier besides the quoted price?",
+      "expected_answer": "Supplier evaluation should consider total cost, quality, delivery capability and reliability, supplier capability and financial stability, compliance, security and privacy risks, warranty, support, and relevant commercial terms. Selection should not be based solely on the lowest price.",
+      "generated_answer": "Northstar should evaluate a potential supplier on a range of factors **in addition to the quoted price**, including:\n\n* **Quality** – product specifications, service standards, certifications and quality‑history.  \n* **Delivery** – lead‑time, delivery capability, logistics arrangements and reliability.  \n* **Capability** – supplier’s experience, staffing, infrastructure, technical competence and capacity to meet the need.  \n* **Financial stability** – indicators that the supplier can fulfil the financial commitment.  \n* **Compliance** – required registrations, licences, legal obligations and contractual terms.  \n* **Security & privacy** – data‑handling, system‑access, confidentiality and information‑security controls where relevant.  \n* **Support** – warranty, maintenance, after‑sales service, escalation and issue‑resolution processes.  \n* **Payment terms** – agreed payment conditions, any advance or milestone payments.  \n* **Total cost/value for money** – overall lifecycle costs, reliability and service quality, not just the lowest price.  \n\nThese criteria are drawn from the supplier‑evaluation framework (commercial, quality, delivery, capability, financial stability, compliance, security & privacy, support) and the procurement policy’s emphasis on value for money and a balanced assessment of material factors.  \n\n**Sources**  \n- Evaluation areas and considerations: Commercial, Quality, Delivery, Capability, Financial Stability, Compliance, Security and Privacy, Support [PROC‑POL‑001, p.5]【Source 2】  \n- Additional factors to evaluate: price, quality, delivery time, warranty, support, payment terms, compliance, etc. [PROC‑POL‑001, p.4]【Source 5】  \n- Procurement principles: value for money includes quality, delivery, reliability, service and lifecycle costs, not price alone [PROC‑POL‑001, p.2]【Source 7】  \n- Supplier selection must not be based solely on lowest price when other material factors are relevant [PROC‑POL‑001, p.5]【Source 1】"
+    },
+    {
+      "question_id": "RAG-010",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 3
+          },
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 4
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 3
+          },
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 4
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "A purchase request describes business need, goods or services, quantity or scope, expected delivery date, estimated cost, and budget or cost centre",
+          "Technical specifications must be clear, objective, and detailed enough for comparable supplier offers"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What information must a department include in a purchase request?",
+      "expected_answer": "A purchase request must describe the business need, goods or services required, quantity or scope, expected delivery date, estimated cost, and relevant budget or cost centre. Technical specifications must be clear, objective, and sufficiently detailed for suppliers to submit comparable offers.",
+      "generated_answer": "A purchase request (or purchase requisition) must contain **all of the following information**:\n\n* **Business need / purpose** – a clear description of why the goods or services are required.  \n* **Description of the goods or services** – including technical specifications, quality requirements and any other details that allow suppliers to submit comparable offers.  \n* **Quantity or scope** – the amount or extent of what is being purchased.  \n* **Expected delivery date, location or service‑commencement date** – when and where the goods/services are needed.  \n* **Estimated cost** – the projected spend, together with the **budget or cost‑centre** that will fund the purchase.  \n* **Supporting justification** – any business case or justification for the request.  \n* **Preferred supplier (if any) and reason for preference** – and any relevant quotations, technical evaluations or other supporting documents.  \n* **Special requirements** – such as contractual, security, confidentiality or compliance conditions.  \n\nThese elements ensure the request is complete, can be reviewed by the reporting manager and department head, and provides procurement and finance with the data needed for approval, sourcing and later invoice verification.  \n\n**Sources**  \n- Procurement Policy – purchase request content requirements【PROC-POL-001, p.3】  \n- Purchase Order Processing SOP – purchase requisition review checklist【PROC-SOP-002, p.4】"
+    },
+    {
+      "question_id": "RAG-011",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 6
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 5
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 6
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 5
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Supplier selection considers quality, delivery, reliability, total cost, and other relevant criteria",
+          "Lowest price alone does not require selection when material factors show the offer fails company requirements"
+        ],
+        "missing_facts": [
+          "Supplier selection reasons must be documented"
+        ],
+        "completeness": 0.6666666666666666,
+        "is_complete": false
+      },
+      "question": "Can an employee select a supplier offering the lowest price without considering quality and delivery?",
+      "expected_answer": "No. Supplier selection must consider relevant factors such as quality, delivery, reliability, total cost, and other evaluation criteria. The lowest-priced supplier should not automatically be selected if other material factors show that the offer does not meet company requirements. The reasons for supplier selection must be documented.",
+      "generated_answer": "No. Company policy requires that supplier selection **not be based solely on the lowest price**.  The evaluation must also consider material factors such as product quality, delivery capability, security, compliance and other risks.  Selecting the cheapest offer without weighing quality and delivery would violate the procurement guidelines.\n\n- The commercial and capability evaluation states that “the lowest‑priced supplier must not automatically be selected if material quality, security, capability, compliance, or delivery risks make another supplier more suitable.” [PROC‑SOP‑001, p. 6]  \n- The procurement policy similarly requires that “a supplier selection must not be based solely on the lowest price when other material factors indicate that the offer does not meet the company's requirements.” [PROC‑POL‑001, p. 5]  \n- Evaluation criteria are explicitly listed to include **Quality** (product specifications, certifications, quality history) and **Delivery** (lead time, capability, reliability) among other factors that must be assessed before choosing a supplier. [PROC‑POL‑001, p. 5]  \n\nTherefore, an employee may not choose a supplier only because it offers the lowest price without also evaluating quality, delivery, and the other required criteria."
+    },
+    {
+      "question_id": "RAG-012",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 8
+          },
+          {
+            "document_id": "FIN-SOP-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "FIN-SOP-001",
+            "page_number": 7
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 8
+          },
+          {
+            "document_id": "FIN-SOP-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "FIN-SOP-001",
+            "page_number": 7
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Supplier bank and payment details must be independently verified before use for payment or change"
+        ],
+        "missing_facts": [
+          "Verification must not rely solely on an unverified change request"
+        ],
+        "completeness": 0.5,
+        "is_complete": false
+      },
+      "question": "What must happen before a new supplier's bank details are used for payment?",
+      "expected_answer": "Supplier bank and payment details must be independently verified through an appropriate process before payments are made or details are changed. The verification should not rely solely on an unverified change request.",
+      "generated_answer": "Before a new supplier’s bank details can be used to make a payment, the details must be **independently verified through an authorised, trusted‑contact process** and the verification must be documented and approved under the company’s payment controls. The verification must be performed by someone other than the person who entered or changed the details, and the supplier must already be approved in the supplier master (or have been authorised through the onboarding exception process). Only after this independent verification and the required approval controls are satisfied may the bank details be used for payment.  \n\n**Citations**  \n- “Supplier bank and payment details must be verified through an appropriate independent process before payments are made or details are changed.” [PROC‑POL‑001, p. 5]  \n- “Verify bank account and beneficiary information through an authorised process before payment setup.” [PROC‑SOP‑001, p. 5]  \n- “Changes to supplier bank details must be independently verified before they are used for payment.” [PROC‑POL‑001, p. 8]  \n- “Verify changes to bank account or payment details through an independent verification process using trusted contact information already on record.” [FIN‑SOP‑001, p. 4]  \n- “Supplier bank‑detail changes must be independently verified using a trusted contact method already on record.” [FIN‑GOV‑001, p. 4]  \n- “No employee may change supplier bank details and use those changed details for payment without the required independent verification and approval controls.” [FIN‑SOP‑001, p. 7]"
+    },
+    {
+      "question_id": "RAG-013",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 6
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 7
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 6
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 7
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Employees must disclose actual, potential, or perceived conflicts of interest",
+          "An employee with a material conflict must not participate in affected supplier evaluation or approval unless an authorised independent arrangement is documented"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "An employee has a personal or family relationship with a supplier being evaluated. What must the employee do?",
+      "expected_answer": "The employee must disclose the actual, potential, or perceived conflict of interest. An employee with a material conflict must not participate in the affected supplier evaluation or approval unless an authorised independent arrangement is documented.",
+      "generated_answer": "The employee must **disclose the actual, potential or perceived conflict of interest** and must not take part in the evaluation or approval of that supplier. If the conflict is material, the employee may only be involved if an authorised independent arrangement is documented; otherwise the employee must recuse themselves from the process.  \n\n**Citations**  \n- Employees must disclose actual, potential, or perceived conflicts of interest and must not use their position for personal benefit [PROC‑SOP‑001, p. 9]  \n- Employees must disclose any personal, family or financial relationship with a supplier and must not influence selection for personal benefit [PROC‑POL‑001, p. 6]  \n- An employee with a material conflict must not participate in the affected supplier evaluation or approval unless an authorised independent arrangement is documented [PROC‑POL‑001, p. 7]"
+    },
+    {
+      "question_id": "RAG-014",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "The CFO must be notified as soon as practicable and no later than one business day after commitment"
+        ],
+        "missing_facts": [
+          "The responsible Functional Executive may approve emergency procurement up to Rs. 2,00,000 when normal prior approval is impracticable",
+          "The requester must submit an incident summary, business justification, supplier details, and supporting invoices or receipts within two business days",
+          "Finance must record the event and review the expenditure",
+          "Emergency expenditure above Rs. 2,00,000 requires CEO approval"
+        ],
+        "completeness": 0.2,
+        "is_complete": false
+      },
+      "question": "What is the approval and notification process for emergency procurement worth ₹1,80,000?",
+      "expected_answer": "The responsible Functional Executive may approve emergency procurement up to Rs. 2,00,000 when obtaining normal prior approval is impracticable. The CFO must be notified as soon as practicable and no later than one business day after the commitment. The requester must submit a written incident summary, business justification, supplier details, and supporting invoices or receipts within two business days. Finance must record the event and review the expenditure. Emergency expenditure above Rs. 2,00,000 requires CEO approval.",
+      "generated_answer": "**Approval**\n\n* The emergency purchase can be authorised by the **responsible Functional Executive** (the “responsible executive”) because the amount (₹1,80,000) is **below the ₹2,00,000 emergency‑procurement limit**. The Functional Executive’s approval satisfies the emergency‑procurement provision of the procurement policy and the financial‑approval matrix. [Source 1: PROC‑POL‑001 §12] [Source 2: PROC‑SOP‑002 §17] [Source 4: FIN‑GOV‑001 §10]\n\n**Notification**\n\n* The **Chief Financial Officer (CFO) must be notified** of the emergency approval **within one business day** (or “as soon as practicable, but no later than one business day”). [Source 1] [Source 2] [Source 4]\n\n**Documentation (required immediately and retrospectively)**  \n\n1. Record the **business justification/urgency**, the **reason for bypassing the normal process**, the **supplier name**, the **estimated value (₹1,80,000)**, and the **goods or services to be acquired**.  \n2. Capture the **name of the approving Functional Executive** and the **CFO notification**.  \n3. Include the **actions to be taken to restore normal procurement controls**.  \n4. Complete **retrospective documentation and a review of the supplier/commercial terms** as soon as reasonably practicable. [Source 1] [Source 2] [Source 3]\n\n**Summary**\n\n- **Approver:** Responsible Functional Executive (up to ₹2 lakh).  \n- **Notification:** CFO within one business day.  \n- **Documentation:** Immediate capture of justification, supplier, value, approval evidence, and later retrospective review.  \n\nAll steps must comply with the emergency‑procurement provisions of PROC‑POL‑001, the SOPs in PROC‑SOP‑002, and the financial‑approval matrix in FIN‑GOV‑001."
+    },
+    {
+      "question_id": "RAG-015",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 6
+          },
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 4
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 3
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 6
+          },
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 4
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 3
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "A purchase order or other approved commitment document must be issued before ordering unless an authorised exception applies"
+        ],
+        "missing_facts": [
+          "Employees must not make company commitments unless they have the required authority"
+        ],
+        "completeness": 0.5,
+        "is_complete": false
+      },
+      "question": "Can an employee place an order with a supplier before the purchase order or another approved commitment document is issued?",
+      "expected_answer": "Generally, no. A purchase order or other approved commitment document must be issued before goods or services are ordered unless an authorised exception applies. Employees must not make verbal or written commitments on behalf of the company unless they have the required authority.",
+      "generated_answer": "No. Company policy requires that a purchase order (or another approved commitment document) be issued **before** any goods or services are ordered. An employee may only place an order after the PO has been approved and issued, unless an authorised exception—such as a documented emergency‑procurement process—applies.  \n\n- “A purchase order or other approved commitment document must be issued before goods or services are ordered, unless an authorised exception applies.” [PROC‑POL‑001, p.6]  \n- “A PO must be approved before it is issued to a supplier or creates a financial commitment, except under the documented emergency procurement provisions.” [PROC‑SOP‑002, p.4]  \n- “A purchase request must be raised before a supplier commitment is made, except where an authorised emergency procurement process applies.” [PROC‑POL‑001, p.3]  \n\nTherefore, an employee cannot place an order with a supplier prior to the issuance of a purchase order or other approved commitment document, except in the case of a pre‑approved emergency or other documented exception."
+    },
+    {
+      "question_id": "RAG-016",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "A supplier may be suspended or removed for material non-performance, fraud, security risk, regulatory concern, or repeated failure to meet requirements",
+          "The decision needs documented reasons and review by appropriate business and approval authorities"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "Under what circumstances can a supplier be suspended or removed from the approved supplier records?",
+      "expected_answer": "A supplier may be suspended or removed when there is material non-performance, fraud, security risk, regulatory concern, or repeated failure to meet agreed requirements. The decision must have documented reasons and be reviewed by the appropriate business and approval authorities.",
+      "generated_answer": "A supplier may be suspended or removed from the approved‑supplier register when any of the following conditions exist:\n\n* **Material non‑performance or repeated failure to meet agreed requirements**【PROC-POL-001, 8】  \n* **Fraud or suspected fraud**【PROC-POL-001, 8】【PROC-SOP-001, 9】  \n* **Security risk that is unacceptable**【PROC-POL-001, 8】【PROC-SOP-001, 9】  \n* **Regulatory or serious compliance concerns**【PROC-POL-001, 8】【PROC-SOP-001, 9】  \n* **A material breach of contract**【PROC-SOP-001, 9】  \n* **Persistent poor performance**【PROC-SOP-001, 9】  \n* **Insolvency**【PROC-SOP-001, 9】  \n* **Any other documented business reason (e.g., other documented business risk)**【PROC-SOP-001, 9】\n\nThese triggers require documented reasons, supporting evidence, and appropriate approval before the suspension or removal is enacted."
+    },
+    {
+      "question_id": "RAG-017",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 4
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 4
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Low-risk suppliers require basic identity, contact, commercial, and payment-detail verification",
+          "Medium-risk suppliers require standard due diligence, capability review, references where appropriate, and documented evaluation",
+          "High-risk suppliers require enhanced due diligence, relevant functional reviews, documented risk assessment, and executive oversight where required"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "How should Northstar classify suppliers according to risk, and what assessment is required for each risk level?",
+      "expected_answer": "Low-risk suppliers require basic identity, contact, commercial, and payment-detail verification. Medium-risk suppliers require standard due diligence, capability review, references where appropriate, and documented evaluation. High-risk suppliers require enhanced due diligence, relevant functional reviews, documented risk assessment, and executive oversight where required.",
+      "generated_answer": "Northstar uses a three‑tier **Supplier Risk Classification** that must be assigned before a supplier is onboarded — the classification is based on the nature of the engagement, not just purchase value.\n\n| Risk Level | Typical Characteristics | Assessment Approach |\n|------------|------------------------|---------------------|\n| **Low** | Supplies low‑value, non‑critical goods or services; no meaningful access to company systems or sensitive information. | Basic verification of identity, contact, commercial and payment details only. |\n| **Medium** | Recurring suppliers, operationally relevant services, or suppliers on which the business has moderate dependency. | Standard due‑diligence: capability review, references (where appropriate), and a documented evaluation. |\n| **High** | Suppliers with critical operational dependencies, significant financial exposure, access to sensitive information, or material regulatory/security exposure. | Enhanced due‑diligence: functional security reviews, a documented risk assessment, and executive oversight where required. |\n\nThe risk classification must reflect the actual engagement (e.g., a low‑value supplier that handles restricted information would be treated as **High** risk). [PROC‑SOP‑001, page 4]"
+    },
+    {
+      "question_id": "RAG-018",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Supplier risk classification considers the engagement’s actual nature, not only purchase value",
+          "A low-value supplier handling Restricted information or having privileged system access may require High-risk assessment"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "Can a low-value supplier be classified as high risk?",
+      "expected_answer": "Yes. Supplier risk classification must consider the actual nature of the engagement, not only its purchase value. A low-value supplier handling Restricted information or having privileged system access may require a High-risk assessment.",
+      "generated_answer": "Yes. The policy states that risk classification must be based on the actual nature of the engagement, not solely on purchase value. A low‑value supplier that handles restricted information or has privileged system access may still be assessed as **High‑risk**. [PROC‑SOP‑001, p. 4, Section 7]"
+    },
+    {
+      "question_id": "RAG-019",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "High-risk suppliers are reviewed at least every six months or more often as risk requires",
+          "Medium-risk suppliers are reviewed at least annually",
+          "Low-risk suppliers are reviewed at least every two years or when a material concern arises"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "How frequently must Northstar review suppliers classified as High, Medium, and Low risk?",
+      "expected_answer": "High-risk suppliers must be reviewed at least once every six months, or more frequently where risk requires. Medium-risk suppliers must be reviewed at least annually. Low-risk suppliers must be reviewed at least once every two years, or when a material concern arises.",
+      "generated_answer": "Northstar must conduct periodic supplier reviews based on the supplier’s risk classification:\n\n| Risk Level | Minimum review frequency |\n|------------|--------------------------|\n| **High**   | At least once every **six months** (or more often if the risk level requires) |\n| **Medium** | At least **annually** |\n| **Low**    | At least once every **two years** (or sooner when a material concern arises) |\n\nThese baseline frequencies are defined in the Supplier Review SOP, with the possibility of bringing a review forward after events such as a security incident, major delivery failure, change in ownership, financial distress, regulatory concern, or a material change in service scope.  \n\n**Source:** PROC‑SOP‑001, Section 16 – Periodic Supplier Review【Source 1】."
+    },
+    {
+      "question_id": "RAG-020",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 6
+          },
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "FIN-SOP-001",
+            "page_number": 4
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 6
+          },
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "FIN-SOP-001",
+            "page_number": 4
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "An email or message alone is insufficient to verify a supplier bank-detail change",
+          "Bank-detail changes must be independently verified through a previously established or otherwise trusted supplier contact channel"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "A supplier requests a change to its bank details through email. Is that email alone sufficient verification?",
+      "expected_answer": "No. A request received only through an email or message is not sufficient verification. Bank-detail changes must be independently verified through a previously established or otherwise trusted supplier contact channel.",
+      "generated_answer": "No. An email or message from the supplier is **not** considered sufficient verification for a bank‑detail change. The change must be independently verified through a previously established, trusted contact channel (e.g., a phone call to a known contact) before the new details can be used for payment【PROC‑SOP‑001, p.6】. This requirement is reinforced throughout the policies, which all mandate independent verification using a trusted contact method already on record【FIN‑GOV‑001, p.4】【FIN‑SOP‑001, p.4】."
+    },
+    {
+      "question_id": "RAG-021",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 7
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 7
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Approved means mandatory onboarding requirements are met and supplier use is permitted within approved scope",
+          "Conditionally Approved means engagement is subject to documented restrictions, controls, or specified actions",
+          "Rejected means mandatory requirements are unmet or unacceptable unresolved risk exists",
+          "On Hold means decision is deferred pending additional information, verification, or review"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What are the four possible supplier onboarding decisions, and what does each mean?",
+      "expected_answer": "Approved means mandatory onboarding requirements have been met and the supplier may be used within the approved scope. Conditionally Approved means engagement is subject to documented restrictions, controls, or specified actions. Rejected means the supplier does not meet mandatory requirements or presents unacceptable unresolved risk. On Hold means the decision is deferred pending additional information, verification, or review.",
+      "generated_answer": "The onboarding recommendation must record one of four possible decisions [PROC‑SOP‑001, p. 7]:\n\n| Decision | Meaning |\n|----------|---------|\n| **Approved** | All mandatory onboarding requirements have been satisfied; the supplier may be used within the approved scope. |\n| **Conditionally Approved** | The supplier may be engaged, but only under documented restrictions, controls, or after completing specified actions. |\n| **Rejected** | The supplier does not meet mandatory requirements or presents an unacceptable, unresolved risk. |\n| **On Hold** | The decision is deferred pending additional information, verification, or further review. |\n\nThese decisions are recorded after the evaluation and due‑diligence steps and must be approved by the appropriate authority based on the supplier’s risk and relationship nature."
+    },
+    {
+      "question_id": "RAG-022",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 8
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 8
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Supplier onboarding approval does not authorise expenditure or issuance of a purchase order",
+          "Financial commitments must separately follow FIN-GOV-001 and PROC-POL-001"
+        ],
+        "missing_facts": [
+          "Purchase orders must follow the authorised procurement process"
+        ],
+        "completeness": 0.6666666666666666,
+        "is_complete": false
+      },
+      "question": "Does approving a supplier during onboarding automatically authorise expenditure or the issuance of a purchase order?",
+      "expected_answer": "No. Supplier onboarding approval does not itself authorise expenditure or the issuance of a purchase order. Any financial commitment must separately follow FIN-GOV-001 and PROC-POL-001, and purchase orders must follow the authorised procurement process.",
+      "generated_answer": "No. Approving a supplier in the onboarding process does **not** itself authorize any spending or the creation of a purchase order. The onboarding decision only permits the supplier to be entered into the authorised supplier register after all mandatory verification and approval steps are completed; any financial commitment must follow the separate financial‑approval and procurement policies. [PROC‑SOP‑001, p. 8]"
+    },
+    {
+      "question_id": "RAG-023",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 7
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 7
+          },
+          {
+            "document_id": "IT-POL-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "IT-SOP-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 7
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 7
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 7
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 7
+          },
+          {
+            "document_id": "IT-POL-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "IT-SOP-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 7
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 7
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Procurement must involve IT before onboarding a supplier with company systems or sensitive information access",
+          "The company identifies supplier access, necessity of Confidential or Restricted information, security and privacy controls, data handling, subcontracting, and contractual protections",
+          "Third-party access requires a named internal sponsor, documented business justification, approved scope, and defined expiry date",
+          "Third-party access is limited to what is required, periodically reviewed, and revoked when engagement or business need ends"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What should Northstar do before onboarding a supplier that will access company databases or sensitive employee information?",
+      "expected_answer": "Procurement must involve the IT Team before onboarding approval. The company must identify the systems and information the supplier will access, assess whether access to Confidential or Restricted information is necessary, review relevant security and privacy controls, assess data handling and subcontracting arrangements, and confirm appropriate contractual protections. Third-party access must have a named internal sponsor, documented business justification, approved scope, and defined expiry date. Access must be limited to what is required, reviewed periodically, and revoked when the engagement ends or the business need ceases.",
+      "generated_answer": "Before a supplier is onboarded when it will have access to Northstar’s databases or sensitive employee information, the following steps must be taken:\n\n1. **Involve the IT team early** – Procurement must bring the IT team into the approval process for any supplier that will access company networks, applications, databases, or other sensitive records. [PROC‑SOP‑001, p.7]  \n\n2. **Conduct an Information‑Security & Privacy Assessment**  \n   - Identify every system and type of information the supplier will access.  \n   - Determine whether the access involves **Confidential or Restricted** data.  \n   - Review the relevant security controls, authentication methods, access restrictions, and incident‑reporting arrangements.  \n   - Assess how the supplier will store, process, retain, delete, or subcontract the data.  \n   - Confirm that appropriate confidentiality, privacy, and security terms are included in the contract. [PROC‑SOP‑001, p.7]  \n\n3. **Obtain a formal third‑party security assessment** – The business owner and IT must assess the supplier’s security practices in proportion to the risk before any material access is granted. [IT‑POL‑001, p.9]  \n\n4. **Ensure the supplier undergoes the required security and privacy review** as part of the onboarding due‑diligence process. [PROC‑POL‑001, p.5]  \n\n5. **Document a sponsor, business justification, approved scope, and expiry date** for the supplier’s access; limit access to only what is needed, and set it to be time‑bound and automatically revoked when the engagement ends. [IT‑SOP‑001, p.5]  \n\n6. **Follow the access‑management controls** in IT‑POL‑001 and IT‑SOP‑001 to request, approve, monitor, and eventually remove the supplier’s access. [PROC‑SOP‑001, p.7]  \n\n7. **Do not waive any security requirements** without the appropriate technical and executive approvals. [PROC‑SOP‑001, p.7]  \n\nBy completing these steps, Northstar ensures that any supplier granted access to databases or sensitive employee information does so under controlled, reviewed, and documented security conditions."
+    },
+    {
+      "question_id": "RAG-024",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 8
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 8
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 8
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 8
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Document the reason and supporting evidence for supplier suspension or removal",
+          "Assess operational impact and identify alternative supply where needed",
+          "Obtain appropriate approval and notify relevant stakeholders",
+          "Review open orders and contractual obligations",
+          "Revoke supplier system access and retrieve company assets or information where applicable",
+          "Update the supplier register and retain supporting records"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What steps must Northstar take before suspending or removing a supplier?",
+      "expected_answer": "The company must document the reason and supporting evidence, assess operational impact and identify alternative supply arrangements where necessary, obtain approval from the appropriate authority, notify relevant stakeholders, review open orders and contractual obligations, revoke supplier system access and retrieve company assets or information where applicable, and update the supplier register while retaining supporting records.",
+      "generated_answer": "**Steps Northstar must take before suspending or removing a supplier**\n\n1. **Identify a valid business reason** – material breach of contract, persistent poor performance, suspected fraud, serious compliance or security concerns, insolvency, or any other documented business reason. [PROC‑SOP‑001, p.9]  \n\n2. **Document the reason and supporting evidence** – capture the justification, evidence, and any related assessments in the supplier record. [PROC‑SOP‑001, p.9]  \n\n3. **Assess operational impact** – evaluate how the suspension/removal will affect ongoing operations and identify alternative supply arrangements, if needed. [PROC‑SOP‑001, p.9]  \n\n4. **Obtain required approvals** – secure approval from the appropriate authority (business and approval authorities) before the action is taken. [PROC‑SOP‑001, p.9] and [PROC‑POL‑001, p.8]  \n\n5. **Notify relevant parties** – inform all affected departments and stakeholders (e.g., procurement, finance, legal, IT) of the intended suspension/removal. [PROC‑SOP‑001, p.9]  \n\n6. **Review all open transactions** – examine open purchase orders, deliveries, invoices, advances, and any other contractual obligations to determine outstanding liabilities or actions required. [PROC‑SOP‑001, p.9]  \n\n7. **Revoke system access and retrieve assets** – remove the supplier’s access to Northstar systems (per IT‑POL‑001/IT‑SOP‑001) and collect any company assets or confidential information in the supplier’s possession. [PROC‑SOP‑001, p.9]  \n\n8. **Update the supplier register** – record the suspension or removal in the official supplier register and retain all decision‑making documentation for audit purposes. [PROC‑SOP‑001, p.9]  \n\n9. **Ensure compliance with contractual and legal obligations** – confirm that the suspension/removal does not bypass any contractual terms or legal requirements; if immediate suspension is needed to protect systems or information, coordinate the response between technical and executive functions. [PROC‑SOP‑001, p.9]  \n\n10. **Address exit requirements** – resolve outstanding orders, payments, return of company property, removal of access credentials, protection of confidential information, and continuity of affected business activities as part of the supplier exit process. [PROC‑POL‑001, p.8]  \n\nThese steps collectively satisfy the procedural and control requirements for supplier suspension or removal at Northstar Retail Pvt. Ltd."
+    },
+    {
+      "question_id": "RAG-025",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 4
+          },
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 3
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 4
+          },
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 3
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "A purchase order must be approved before issuance to the supplier or creation of a financial commitment",
+          "Documented emergency procurement provisions are the exception"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "When must a purchase order be approved, and what is the exception?",
+      "expected_answer": "A purchase order must be approved before it is issued to the supplier or creates a financial commitment. The exception is a purchase handled under the documented emergency procurement provisions.",
+      "generated_answer": "A purchase order must be approved **before it is issued to a supplier or creates a financial commitment**. The only time this approval is not required is when a **documented emergency‑procurement provision** applies, which allows the PO to be issued without the normal pre‑approval.  \n\n**Citations**  \n- “A PO must be approved before it is issued to a supplier or creates a financial commitment, except under the documented emergency procurement provisions.” [PROC‑SOP‑002, p.4]  \n- “Procurement must not issue a purchase order before the required approval is recorded.” [FIN‑GOV‑001, p.3]"
+    },
+    {
+      "question_id": "RAG-026",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Approval considers the full expected financial commitment, not only the first payment or instalment",
+          "Contract value includes the initial term, mandatory fees, and committed non-cancellable renewals",
+          "Approval authority is determined using total commitment and the financial approval matrix"
+        ],
+        "missing_facts": [
+          "Indefinite-term contracts use expected value over the first 12 months and document renewal and termination terms"
+        ],
+        "completeness": 0.75,
+        "is_complete": false
+      },
+      "question": "How should approval be determined for a purchase involving recurring payments over multiple periods?",
+      "expected_answer": "The full expected financial commitment must be considered, not just the first payment or instalment. For contracts, approval is based on the total expected value over the initial term, including mandatory fees and committed renewals that cannot be cancelled without penalty. For indefinite-term contracts, the expected value over the first 12 months must be used, with renewal and termination terms documented. The applicable approval authority is determined using the total commitment and the financial approval matrix.",
+      "generated_answer": "Approval for a purchase that includes recurring or multi‑period payments must be based on **the full expected financial commitment for the entire term**, not just the first instalment.\n\n* The purchase‑order SOP states that when a purchase involves a recurring or multi‑period commitment, “the full expected commitment must be considered rather than only the first payment or instalment” and that procurement must retain evidence of all required approvals【Source 1, p.6】.  \n* The expense‑reimbursement policy reinforces this, requiring “recurring or multi‑period commitments … be assessed based on the full expected financial commitment”【Source 2, p.5】.  \n* The financial‑approval matrix specifies that “approval must be based on the total expected contract value over the initial term, including mandatory fees and committed renewals” and that the whole‑commitment value includes taxes, delivery, fees, renewals, and the full contract term【Source 3, p.3】; the same principle is reiterated in the matrix scope section【Source 5, p.2】.  \n\n**How to determine the required approver**\n\n1. **Calculate the total commitment** – add all recurring payments, taxes, freight, fees, and any mandatory renewal amounts for the entire contract or commitment period.  \n2. **Match the total to the approval matrix** – use the thresholds in the PO‑processing SOP (e.g., up to ₹10,000 – Department Manager; ₹10,001–₹50,000 – Department Head; ₹50,001–₹2,00,000 – Relevant Functional Executive; ₹2,00,001–₹10,00,000 – CFO & CEO jointly; above ₹10,00,000 – CEO & Board‑designated approval)【Source 4, p.5】.  \n3. **Obtain the appropriate sign‑off** – the identified authority (and, where required, the CFO/CEO or Board‑designated approver) must formally approve before any commitment is made.  \n4. **Document the approval** – retain evidence of the approval, ensuring it is traceable to an authorised approver and includes the supporting business documentation【Source 5, p.2】.  \n\nDo not split the purchase into smaller parts to stay below a threshold; the whole‑commitment value must be approved as a single transaction【Source 5, p.2】."
+    },
+    {
+      "question_id": "RAG-027",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "An increased purchase commitment is assessed against revised total value and applicable approval threshold",
+          "The revised commitment needs required approval; original approval is insufficient if a higher level applies"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What approval is required when a purchase order's total value increases after it has already been approved?",
+      "expected_answer": "The increased commitment must be assessed against the revised total value and the applicable approval threshold. The revised commitment must receive the required approval; the original lower-value approval is not sufficient if a higher approval level is now required.",
+      "generated_answer": "When the total value of a purchase order is increased after it has already been approved, the change must be **documented and re‑approved** before the revised commitment is communicated or the PO is re‑issued. The approver must verify that the new total falls within their delegated authority; if the increased amount pushes the PO into a higher approval band, the appropriate higher‑level authority (as defined in the financial‑approval matrix) must give the additional approval — e.g., a CFO/CEO joint sign‑off for values ₹2,00,001–₹10,00,000, or CEO + Board‑designated approval for amounts > ₹10,00,000 【Source 4, page 4】. The amendment must follow the PO amendment process described in the SOP (Section 13) and include the required approval evidence 【Source 6, page 6】."
+    },
+    {
+      "question_id": "RAG-028",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 7
+          },
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 9
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 7
+          },
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 9
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Delivery alone is insufficient to close a purchase order",
+          "Outstanding invoices, disputes, pending credits, or unresolved obligations must be addressed or formally documented",
+          "Closure follows receipt or formal resolution, addressing outstanding quantities and claims, and reconciliation or documentation of financial records"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "Can a purchase order be marked as closed immediately after the supplier delivers the goods?",
+      "expected_answer": "No. Delivery alone is insufficient. Outstanding invoices, disputes, pending credits, or unresolved obligations must first be addressed or formally documented. The PO may be closed after goods or services are received or formally resolved, outstanding quantities and claims are addressed, and related financial records are reconciled or appropriately documented.",
+      "generated_answer": "No. A purchase order cannot be marked **Closed** simply because the supplier has delivered the goods.  \n\n- The PO‑status definition states that a PO “must not be marked Closed merely because the supplier has delivered an item; open invoices, disputes, pending credits, or unresolved obligations must first be addressed or formally documented”【PROC‑SOP‑002, p.7】.  \n- Closure is only permitted “after the ordered goods or services have been received **or formally resolved**, outstanding quantities and claims have been addressed, and related financial records have been reconciled or appropriately documented”【PROC‑SOP‑002, p.9】.  \n\nTherefore, the PO can be closed only after receipt verification, any necessary three‑way matching of the PO, goods receipt, and invoice, and resolution of any remaining financial or contractual issues. Until those steps are completed, the PO should remain in a status such as **Fulfilled** or **Partially Fulfilled**, not **Closed**."
+    },
+    {
+      "question_id": "RAG-029",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Where applicable, Finance performs a three-way match of approved PO, goods receipt or service acceptance, and supplier invoice",
+          "Differences in price, quantity, taxes, or terms must be investigated",
+          "Duplicate invoices and unsupported charges must be checked"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What checks are required before paying a supplier invoice against a purchase order?",
+      "expected_answer": "Where applicable, Finance must perform a three-way match between the approved purchase order, goods receipt or service acceptance, and supplier invoice. Differences in price, quantity, taxes, or terms must be investigated. Duplicate invoices and unsupported charges must also be checked.",
+      "generated_answer": "**Required checks before a supplier invoice that is linked to a purchase order can be grouped into three main areas – Supplier validation, Purchase‑order/receipt matching, and Invoice validation.**  \n\n| Check | What must be verified | Source |\n|-------|----------------------|--------|\n| **Supplier validation** | • Supplier is listed in the approved supplier master or has an authorised exception.<br>• Supplier name and identification details match master‑data.<br>• Any changes to bank or payment details are independently confirmed; suspicious changes are escalated. | [FIN‑SOP‑001, 7.1 Supplier Validation] |\n| **Purchase‑order and receipt matching (three‑way match)** | • PO contains the approved items/services, quantities, prices, terms and any authorised changes.<br>• Goods‑receipt or service‑acceptance evidence shows the items were received/accepted (quantity, product identity, condition, batch/serial details, inspection results).<br>• Supplier invoice lists the billed items, quantities, prices, taxes and totals that correspond to the PO and receipt evidence.<br>• Partial deliveries, staged services, credit notes or approved PO amendments are taken into account; a legitimate partial delivery does **not** cause automatic rejection. | [FIN‑SOP‑001, 8 Purchase Order and Receipt Matching – three‑way match] ; [FIN‑SOP‑001, 8 Matching Record Verification] |\n| **Goods receipt / service acceptance** | • Physical receipt is checked against the PO, delivery note or authorised receiving document (identifiers, descriptions, quantities, packaging condition, batch/serial).<br>• Any shortages, damage, excess or incorrect items are recorded and reported to Procurement.<br>• Accepted quantities are entered into the inventory system; stock is not marked available until verification is complete. | [OPS‑SOP‑002, 7.2 Physical Receipt] ; [PROC‑POL‑001, 15 Goods Receipt and Service Acceptance] |\n| **Invoice validation** | • Invoice number, date, supplier details and recipient details are correct.<br>• Description of goods/services, quantities, unit prices and line‑item totals match the PO and receipt evidence.<br>• Sub‑totals, discounts, taxes (e.g., GST) and the final payable amount are correctly calculated.<br>• Payment terms, due dates, currency and any contractual conditions are verified.<br>• Duplicate invoice numbers or amounts are checked and flagged. | [FIN‑SOP‑001, 7.2 Invoice Validation] |\n| **Supporting documentation & submission** | • Invoice is submitted through the designated Finance/Accounts Payable channel.<br>• PO reference is included on the invoice.<br>• Supporting evidence (goods‑receipt note, service‑acceptance record, delivery record, expense approval) is attached where applicable. | [FIN‑SOP‑001, 4 Invoice Receipt and Submission] |\n| **Coordination & discrepancy resolution** | • Procurement coordinates with the requesting department and Finance to resolve any mismatches before payment is authorised. | [PROC‑POL‑001, 16 Invoice Verification and Payment Coordination] |\n\n**In summary:** before a supplier invoice tied to a purchase order can be paid, the company must (1) confirm the supplier’s legitimacy, (2) perform a three‑way match of PO, receipt/acceptance evidence, and invoice, (3) ensure the goods or services have been properly received and recorded, (4) validate all invoice details (amounts, taxes, terms, duplicates), (5) have the invoice submitted with the required supporting documents through the proper channel, and (6) resolve any discrepancies with Procurement and Finance."
+    },
+    {
+      "question_id": "RAG-030",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "PO approval alone does not establish invoice validity or that payment conditions are met",
+          "Invoice verification and matching must be completed before payment"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "Does an approved purchase order automatically mean that the supplier's invoice is valid and payable?",
+      "expected_answer": "No. PO approval alone does not establish invoice validity or confirm that payment conditions have been met. The invoice must undergo the applicable verification and matching process before payment.",
+      "generated_answer": "No. An approved purchase order **does not** by itself make a supplier’s invoice automatically valid or payable.  \n\n- The invoice must still be validated, matched (three‑way match of PO, goods receipt/service acceptance, and invoice), and approved in accordance with the finance and procurement procedures before it can be included in a payment batch【Source 3, page 8】.  \n- Accounts Payable must confirm that the invoice is genuine, complete, correctly addressed, and linked to an authorised business transaction【Source 4, page 4】.  \n- Finance and the designated approving authority must record the approval, and segregation‑of‑duties rules must be observed【Source 2, page 6】.  \n\nTherefore, PO approval alone is insufficient to deem an invoice valid or payable."
+    },
+    {
+      "question_id": "RAG-031",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Emergency procurement above ₹2,00,000 requires CEO approval",
+          "The emergency record documents reason and urgency, supplier, estimated value, approver, goods or services, and actions to restore normal controls",
+          "The requester submits incident summary, business justification, supplier details, and invoices or receipts within two business days",
+          "Finance records and reviews expenditure; Procurement completes retrospective documentation and reviews supplier and commercial terms"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What is the approval process for an emergency purchase above ₹2,00,000 when prior approval is impracticable?",
+      "expected_answer": "Emergency procurement above ₹2,00,000 requires CEO approval under the financial approval framework. The emergency record must document the reason and urgency, supplier, estimated value, approving authority, goods or services acquired, and actions taken to restore normal procurement controls. The requester must submit a written incident summary, business justification, supplier details, and supporting invoices or receipts within two business days. Finance must record and review the expenditure, and Procurement must complete retrospective documentation and review the supplier and commercial terms as soon as reasonably practicable.",
+      "generated_answer": "**Approval steps for an emergency purchase that exceeds ₹2,00,000 (when prior approval cannot be obtained):**\n\n1. **Obtain CEO approval** – Because the amount is above the ₹2,00,000 emergency limit, the Chief Executive Officer must approve the purchase under the emergency‑procurement provisions. [PROC‑POL‑001, 12] [FIN‑GOV‑001, 10]\n\n2. **Notify the CFO** – The CFO must be informed of the emergency approval **no later than one business day** after the commitment is made. [PROC‑POL‑001, 12] [FIN‑GOV‑001, 10]\n\n3. **Document the emergency** – Create a written record that includes:  \n   * Business justification and urgency  \n   * Supplier details and estimated value  \n   * Description of the goods or services  \n   * Name of the approving authority (CEO)  \n   * Actions to restore normal procurement controls  \n   * Incident summary, supporting invoices/receipts (to be submitted within two business days)  \n\n   This documentation must be completed “as soon as practicable” and retained for review. [PROC‑SOP‑002, 17] [PROC‑POL‑001, 12] [FIN‑GOV‑001, 10]\n\n4. **Finance review** – Finance records the event, reviews the expenditure, and ensures compliance with the financial‑approval matrix. [FIN‑GOV‑001, 10]\n\n**Summary:** For emergency purchases over ₹2,00,000, the CEO must give approval, the CFO must be notified within one business day, and a full emergency record (justification, supplier, value, approval evidence, and supporting documents) must be prepared promptly and reviewed by Finance."
+    },
+    {
+      "question_id": "RAG-032",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 9
+          },
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 4
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 9
+          },
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 4
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Retrospective PO creation does not substitute for prior approval",
+          "An unavoidable case is reported to the Functional Executive and CFO, documented with its reason, and handled as a control exception"
+        ],
+        "missing_facts": [
+          "Repeated retrospective cases are reviewed for corrective action"
+        ],
+        "completeness": 0.6666666666666666,
+        "is_complete": false
+      },
+      "question": "Can Procurement create a retrospective purchase order to regularise a purchase that was made without prior approval?",
+      "expected_answer": "No. Retrospective PO creation is not a substitute for prior approval. An unavoidable case must be reported to the relevant Functional Executive and CFO, documented with the reason, and handled as a control exception. Repeated cases must be reviewed for corrective action.",
+      "generated_answer": "No. Creating a purchase order after an unapproved commitment solely to regularise the purchase is prohibited and cannot be used in place of the required prior approval. Retrospective PO creation is expressly noted as **not** a substitute for prior approval and must be reported as a control exception to the Functional Executive and CFO【PROC‑SOP‑002, p.9】. The same restriction is listed under prohibited practices: “Creating a purchase order after an unapproved commitment solely to regularise it.”【FIN‑GOV‑001, p.4】"
+    },
+    {
+      "question_id": "RAG-033",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 7
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 7
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "A Level 3 major incident is escalated to the COO and relevant Functional Executive"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "Who must be notified when a major operational incident causes substantial financial exposure or significant customer impact?",
+      "expected_answer": "A Level 3 major incident must be escalated to the COO and the relevant Functional Executive.",
+      "generated_answer": "A major operational incident that creates **substantial financial exposure or a significant customer impact** must be escalated to the **Chief Operating Officer (COO) and the relevant Functional Executive** responsible for the affected area. The incident’s manager must notify these executives immediately and must not delay escalation while attempting to resolve the issue beyond their authority. [OPS‑POL‑001, p. 7]"
+    },
+    {
+      "question_id": "RAG-034",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 6
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 6
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Daily reviews cover critical workflows and immediate execution issues",
+          "Weekly departmental reviews cover workload, service performance, exceptions, and open actions",
+          "Monthly management reviews cover KPIs, operational risks, resources, and improvement initiatives"
+        ],
+        "missing_facts": [
+          "Review frequency may vary with operational scale, seasonality, and risk"
+        ],
+        "completeness": 0.75,
+        "is_complete": false
+      },
+      "question": "What are the expected frequencies of operational reviews at daily, weekly, and monthly levels?",
+      "expected_answer": "Daily reviews should cover critical workflows and immediate execution issues. Weekly departmental reviews should cover workload, service performance, exceptions, and open actions. Monthly management reviews should cover KPIs, operational risks, resource requirements, and improvement initiatives. Review frequency may vary according to operational scale, seasonality, and risk.",
+      "generated_answer": "Operational reviews are defined by the Operations Management Policy as follows:\n\n* **Daily reviews** – Conducted for critical workflows and immediate execution issues.  \n* **Weekly reviews** – Department‑level reviews that cover workload, service performance, exceptions, and open actions.  \n* **Monthly reviews** – Management‑level reviews that examine KPIs, operational risks, resource requirements, and improvement initiatives.  \n\nThese review frequencies are stipulated in the policy’s Operational Reporting and Review section【OPS-POL-001, p.6】."
+    },
+    {
+      "question_id": "RAG-035",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "KPI definitions remain consistent across reporting periods",
+          "Changes to measurement methodology, data sources, or exclusions are documented to prevent misleading comparisons"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What controls are required when changing the methodology used to calculate operational KPIs?",
+      "expected_answer": "KPI definitions must remain consistent across reporting periods. Changes to measurement methodology, data sources, or exclusions must be documented to prevent misleading comparisons.",
+      "generated_answer": "When a KPI‑calculation methodology is altered, the change must be governed by the organization’s **change‑management controls** and the **KPI‑definition consistency rules**:\n\n| Required control | What it entails | Source |\n|------------------|----------------|--------|\n| **Change‑management assessment** | The proposed change must be evaluated for business justification, operational/financial/safety/customer impact, required approvals, resources, implementation responsibilities, training, communication, documentation updates, testing/transition/rollback arrangements, and any applicable IT change‑management controls. | 【OPS-POL-001, 19】 |\n| **Formal approval** | The change cannot be implemented until it is approved by the relevant authority (e.g., the process owner or Operations Manager). | 【OPS-POL-001, 19】 |\n| **Documentation of the change** | The new measurement methodology, data sources, or any exclusions must be recorded in the KPI definition documentation so that the KPI remains comparable over time. This documentation must note the change to avoid misleading comparisons. | 【OPS-POL-001, 11】; 【OPS-POL-001, 6】 |\n| **Update of process ownership records** | The process owner must revise the KPI‑related process description to reflect the new calculation method and communicate the update to all affected employees. | 【OPS-POL-001, 6】 |\n| **Monitoring and reporting** | After implementation, KPI results must be reviewed alongside other operational performance data to ensure the new methodology is producing reliable, accurate information. | 【OPS-POL-001, 12】; 【OPS-POL-001, 11】 |\n\nIn summary, any change to KPI calculation must go through the formal change‑management process (assessment, approval, documentation, training/communication, testing, and rollback planning) and the KPI definition must be updated and documented to maintain consistency across reporting periods."
+    },
+    {
+      "question_id": "RAG-036",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 4
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 4
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "The designated process owner maintains the process description, identifies controls, monitors performance, and proposes improvements"
+        ],
+        "missing_facts": [
+          "Each significant recurring operational process has an identifiable process owner"
+        ],
+        "completeness": 0.5,
+        "is_complete": false
+      },
+      "question": "Who is responsible for maintaining a significant recurring operational process and proposing improvements to it?",
+      "expected_answer": "The designated process owner is responsible for maintaining the process description, identifying required controls, monitoring performance, and proposing improvements. Each significant recurring operational process must have an identifiable process owner.",
+      "generated_answer": "The designated **Process Owner** is responsible for maintaining the description of a significant recurring operational process and for proposing improvements to that process. [OPS‑POL‑001, p.4]"
+    },
+    {
+      "question_id": "RAG-037",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 4
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 4
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Handovers communicate outstanding work, unresolved issues, safety concerns, and time-sensitive commitments"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What information must be communicated during operational handovers between shifts or teams?",
+      "expected_answer": "Handovers must communicate outstanding work, unresolved issues, safety concerns, and time-sensitive commitments so that incoming employees or teams can continue operations effectively.",
+      "generated_answer": "During operational handovers between shifts, teams, or responsible employees, the following information must be communicated:\n\n- **Outstanding work** that remains to be completed  \n- **Unresolved issues** that need attention  \n- **Safety concerns** that could affect personnel or operations  \n- **Time‑sensitive commitments** that must be met promptly  \n\nThese items ensure continuity and safe, efficient operations across handovers.  \n\n**Source:** [OPS-POL-001, page 4]"
+    },
+    {
+      "question_id": "RAG-038",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 8
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 8
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Managers must not instruct employees to bypass safety requirements to meet operational targets"
+        ],
+        "missing_facts": [
+          "The company complies with applicable workplace safety requirements and maintains additional procedures required for its facilities and activities"
+        ],
+        "completeness": 0.5,
+        "is_complete": false
+      },
+      "question": "Can an Operations Manager instruct employees to bypass safety requirements to meet delivery or operational targets?",
+      "expected_answer": "No. Managers must not instruct employees to bypass safety requirements to meet operational targets. The company must comply with applicable workplace safety requirements and maintain any additional safety procedures required for its actual facilities and activities.",
+      "generated_answer": "No. Managers are expressly prohibited from telling employees to bypass safety requirements in order to meet delivery or other operational targets. The operations‑management policy states that “Managers must not instruct employees to bypass safety requirements to meet operational targets.” [OPS‑POL‑001, p. 8]"
+    },
+    {
+      "question_id": "RAG-039",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 9
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 9
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "The operational policy does not replace a separate organisation-wide Business Continuity Plan"
+        ],
+        "missing_facts": [
+          "Major disruptions are coordinated with the COO and CEO"
+        ],
+        "completeness": 0.5,
+        "is_complete": false
+      },
+      "question": "Does the Operations Management Policy replace a separate organisation-wide Business Continuity Plan?",
+      "expected_answer": "No. The policy describes operational continuity and disruption-management responsibilities but explicitly states that it does not replace a separate organisation-wide Business Continuity Plan. Major disruptions must be coordinated with the COO and CEO.",
+      "generated_answer": "No. The Operations Management Policy explicitly states that it **does not replace a separate organisation‑wide Business Continuity Plan**【OPS-POL-001, p.9】."
+    },
+    {
+      "question_id": "RAG-040",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 10
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 10
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "An exception documents business justification, affected processes, risk assessment, compensating controls, approving authority, and review or expiry date"
+        ],
+        "missing_facts": [
+          "Material or repeated non-compliance is escalated to the relevant Department Head and COO"
+        ],
+        "completeness": 0.5,
+        "is_complete": false
+      },
+      "question": "What information must be documented when an exception to the Operations Management Policy is requested?",
+      "expected_answer": "An exception must document its business justification, affected processes, risk assessment, compensating controls, approving authority, and review or expiry date. Material or repeated non-compliance must be escalated to the relevant Department Head and COO.",
+      "generated_answer": "When an exception to the Operations Management Policy is requested, the documentation must include:\n\n- **Business justification** for the exception  \n- **Affected processes** that the exception will impact  \n- **Risk assessment** of the exception  \n- **Compensating controls** that will mitigate the risk  \n- **Approving authority** who authorizes the exception  \n- **Review or expiry date** for the exception  \n\nThese elements are required by the Operations Management Policy for any exception request.  \n\n**Source:** OPS-POL-001, Section 21 – Compliance and Exceptions【OPS-POL-001, page 10】."
+    },
+    {
+      "question_id": "RAG-041",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "An order is released only after required validation, payment or credit checks, and inventory allocation",
+          "Unresolved payment, customer, compliance, or inventory issues prevent release unless documented authorisation is provided"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "Under what conditions can an order be released for warehouse processing?",
+      "expected_answer": "An order can be released only after the required order validation, payment or credit checks, and inventory allocation have been completed. Unresolved payment, customer, compliance, or inventory issues prevent release unless documented authorisation is provided.",
+      "generated_answer": "An order may be released to the warehouse **only after**:\n\n* All required **validation** steps have been completed (e.g., order details, payment or credit checks).  \n* **Inventory has been allocated** (stock reserved against the order).  \n* The order management system records the release status and timestamp.  \n\nIf any **payment, customer, compliance, or inventory issues remain unresolved**, the order **must not be released** unless a **documented authorisation** is obtained.  \n\nIn practice, the order will typically be in the **“Ready for Fulfilment”** status, indicating that validation is complete and the order is approved for processing【Source 1, page 4】.【Source 2, page 6】"
+    },
+    {
+      "question_id": "RAG-042",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "OPS-SOP-002",
+            "page_number": 5
+          },
+          {
+            "document_id": "OPS-SOP-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "OPS-SOP-002",
+            "page_number": 3
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "OPS-SOP-002",
+            "page_number": 5
+          },
+          {
+            "document_id": "OPS-SOP-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "OPS-SOP-002",
+            "page_number": 3
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Damaged, quarantined, reserved, or otherwise unavailable stock must not be allocated"
+        ],
+        "missing_facts": [
+          "When quantity is unavailable, hold the order or use an authorised partial-fulfilment or backorder arrangement"
+        ],
+        "completeness": 0.5,
+        "is_complete": false
+      },
+      "question": "Can inventory marked as damaged, quarantined, or reserved be allocated to a customer order?",
+      "expected_answer": "No. Stock marked damaged, quarantined, reserved, or otherwise unavailable must not be allocated to an order. If the required quantity is unavailable, the order must be held or processed through an authorised partial-fulfilment or backorder arrangement.",
+      "generated_answer": "No. Inventory that is **damaged**, **quarantined** or **reserved** may not be allocated to a customer order.\n\n* The allocation process must **exclude damaged, quarantined, expired, or otherwise restricted inventory**【OPS‑SOP‑002, p.5】.  \n* Stock **marked damaged, quarantined, or reserved** is expressly prohibited from being allocated to orders【OPS‑SOP‑001, p.4】.  \n* Classification rules state that **reserved stock must not be allocated to another order without authorised release**, and **quarantined and damaged stock must not be sold or allocated**【OPS‑SOP‑002, p.3】.  \n\nTherefore, unless a reserved item is formally released, and damaged or quarantined items are re‑classified as available after proper inspection and disposition, they cannot be used to fulfill a customer order."
+    },
+    {
+      "question_id": "RAG-043",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "An order is marked Dispatched only after physical handover to the transport provider",
+          "Handover evidence includes a collection scan, manifest, acknowledgement, or equivalent record"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "When may an order be marked as Dispatched, and what evidence should support the shipment handover?",
+      "expected_answer": "An order may be marked as Dispatched only after the shipment has physically been handed over to the transport provider. Evidence should include an appropriate collection scan, manifest, acknowledgement, or equivalent handover record.",
+      "generated_answer": "An order can be changed to **Dispatched** only **after the shipment has actually been handed over to the transport provider**. The Dispatch Coordinator must first verify that the package is ready, that the shipping label and all required documents are correct, and that the carrier is an approved or otherwise authorised provider. Only then is the order status updated to *Dispatched* [OPS‑SOP‑001 5.7]【Source 1】.\n\nThe hand‑over must be documented with **concrete evidence**, such as:\n\n* a collection scan of the package,  \n* a signed manifest,  \n* an acknowledgement from the carrier, or any equivalent proof that the shipment was received by the transport provider,  \n\nand the shipment details (courier name, tracking number, dispatch date, package reference) must be recorded [OPS‑SOP‑001 5.7]【Source 1】; the same evidence requirements are reiterated in the warehouse SOP [OPS‑SOP‑003 11]【Source 2】."
+    },
+    {
+      "question_id": "RAG-044",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "OPS-SOP-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "OPS-SOP-001",
+            "page_number": 6
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "OPS-SOP-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "OPS-SOP-001",
+            "page_number": 6
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Dispatch does not establish delivery",
+          "Delivery requires proof of delivery, courier confirmation, customer acknowledgement, or another approved delivery record",
+          "An order must not be marked delivered solely because it was dispatched"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "A shipment has been dispatched, but delivery confirmation has not been received. Can the order be marked as delivered?",
+      "expected_answer": "No. Dispatch does not establish delivery. Delivery must be supported by proof of delivery, courier confirmation, customer acknowledgement, or another approved delivery record. An order must not be marked as delivered solely because it has been dispatched.",
+      "generated_answer": "No. An order may only be moved to the **Delivered** status after a delivery confirmation has been received. The SOP explicitly states that an order must not be marked as delivered simply because a shipment has been dispatched, and delivery confirmation must be supported by proof of delivery, courier confirmation, customer acknowledgement, or another approved record【OPS‑SOP‑001, p.5】. The standard order‑status definitions also define **Delivered** as “Delivery confirmation has been received”【OPS‑SOP‑001, p.6】. Until such confirmation is obtained, the order should remain in a prior status (e.g., In Transit or Delivery Exception)."
+    },
+    {
+      "question_id": "RAG-045",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "OPS-SOP-002",
+            "page_number": 7
+          },
+          {
+            "document_id": "OPS-SOP-002",
+            "page_number": 7
+          },
+          {
+            "document_id": "OPS-SOP-003",
+            "page_number": 6
+          },
+          {
+            "document_id": "OPS-SOP-001",
+            "page_number": 8
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "OPS-SOP-002",
+            "page_number": 7
+          },
+          {
+            "document_id": "OPS-SOP-002",
+            "page_number": 7
+          },
+          {
+            "document_id": "OPS-SOP-003",
+            "page_number": 6
+          },
+          {
+            "document_id": "OPS-SOP-001",
+            "page_number": 8
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Returned products require condition assessment and authorised inventory disposition",
+          "Returned products must not be available for sale before assessment and authorisation"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What must happen to returned products before they can be made available for sale again?",
+      "expected_answer": "Returned products must undergo a condition assessment, and the appropriate inventory disposition must be authorised. They must not be made available for sale before this assessment and authorisation.",
+      "generated_answer": "Returned products cannot be sold again until they have been **received, linked to the original order, inspected, and formally authorised for resale**.  \n\n* The returns procedure requires that the original order ID be retained and that the item be inspected for identity, quantity, condition, packaging, and any product‑specific requirements [OPS‑SOP‑002, p.7]​.  \n* Only stock that is assessed as suitable **and** authorised for resale may be moved from the quarantine/return area into available inventory [OPS‑SOP‑002, p.7]​.  \n* The warehouse SOP reinforces that returned goods must not be mixed with saleable inventory before inspection and an authorised disposition are completed [OPS‑SOP‑003, p.6]​.  \n* The order‑fulfilment SOP also states that returned items must not be made available for sale until their condition has been assessed and the appropriate inventory disposition authorised [OPS‑SOP‑001, p.8]​.  \n\nTherefore, a returned product must undergo a documented inspection, be judged suitable, and receive an authorised disposition (e.g., restocking approval) before it can be placed back into saleable inventory."
+    },
+    {
+      "question_id": "RAG-046",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 8
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 7
+          },
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 4
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 6
+          },
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 3
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 8
+          },
+          {
+            "document_id": "PROC-SOP-001",
+            "page_number": 7
+          },
+          {
+            "document_id": "PROC-SOP-002",
+            "page_number": 4
+          },
+          {
+            "document_id": "PROC-POL-001",
+            "page_number": 6
+          },
+          {
+            "document_id": "FIN-GOV-001",
+            "page_number": 3
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Supplier onboarding approval does not authorise expenditure or a purchase order",
+          "Financial commitments separately follow FIN-GOV-001 and PROC-POL-001",
+          "Purchase orders follow PROC-SOP-002"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "A supplier is approved through onboarding. Does that mean Procurement can immediately issue a purchase order without separate financial approval?",
+      "expected_answer": "No. Supplier onboarding approval does not authorise expenditure or a purchase order. Financial commitments must separately follow the approval requirements in FIN-GOV-001 and PROC-POL-001, and the PO must follow PROC-SOP-002.",
+      "generated_answer": "No. Supplier approval through the onboarding process does **not** give Procurement the authority to issue a purchase order on its own.  \n\n* The onboarding approval “does not itself authorise expenditure or the issuance of a purchase order” and the supplier cannot be activated for purchasing until all mandatory verification steps are completed【PROC‑SOP‑001, p.8】.  \n* The onboarding decision must be followed by a separate financial commitment that “must separately follow FIN‑GOV‑001 and PROC‑POL‑001”【PROC‑SOP‑001, p.7】.  \n* Purchase orders must be approved before they are issued, and the approver must verify that the commitment falls within their delegated authority【PROC‑SOP‑002, p.4】【PROC‑POL‑001, p.6】.  \n* Procurement is expressly prohibited from issuing a PO “before the required approval is recorded”【FIN‑GOV‑001, p.3】.  \n\nTherefore, even after a supplier is approved, a distinct financial approval (per the financial approval matrix and procurement policy) is required before a purchase order can be created and sent to the supplier."
+    },
+    {
+      "question_id": "RAG-047",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 7
+          },
+          {
+            "document_id": "OPS-SOP-001",
+            "page_number": 7
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "OPS-POL-001",
+            "page_number": 7
+          },
+          {
+            "document_id": "OPS-SOP-001",
+            "page_number": 7
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Both policies require escalation to the COO and relevant functional leadership",
+          "OPS-POL-001 examples include substantial financial exposure, safety concerns, and significant customer impact",
+          "OPS-SOP-001 examples include major customer impact, significant shipment disruption, recurring control failures, and cross-functional problems"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What is the difference between a Level 3 major operational incident under OPS-POL-001 and a Level 3 fulfilment exception under OPS-SOP-001?",
+      "expected_answer": "Both require escalation to the COO and relevant functional leadership, but their examples differ. OPS-POL-001 describes major operational issues such as substantial financial exposure, safety concerns, or significant customer impact. OPS-SOP-001 focuses on fulfilment-related issues such as major customer impact, significant shipment disruption, recurring control failures, or cross-functional problems.",
+      "generated_answer": "**Level 3 – Major Operational Incident (OPS‑POL‑001)**  \n- Triggered when there is a **major fulfil‑ment disruption**, **substantial financial exposure**, a **safety concern**, or **significant customer impact**.  \n- The escalation authority is the **Chief Operating Officer (COO) and the relevant functional executive**.  \n[OPS‑POL‑001, p.7]\n\n**Level 3 – Fulfilment Exception (OPS‑SOP‑001)**  \n- Triggered by a **major customer impact**, **significant shipment disruption**, **recurring control failures**, or other **cross‑functional issues** that affect order fulfilment.  \n- The escalation authority is also the **COO and the relevant functional head**.  \n[OPS‑SOP‑001, p.7]\n\n**Key differences**  \n| Aspect | OPS‑POL‑001 (Operational Incident) | OPS‑SOP‑001 (Fulfilment Exception) |\n|--------|-----------------------------------|------------------------------------|\n| Primary focus | Broad operational impact, including **financial exposure** and **safety** risks | Specific fulfilment‑process issues, emphasizing **control failures** and **cross‑functional** problems |\n| Example triggers | Major fulfilment disruption **plus** safety or large financial loss | Significant shipment disruption **plus** recurring control or cross‑functional failures |\n| Escalation authority | COO + relevant functional executive | COO + relevant functional head (same level of authority) |\n\nThus, while both Level 3 escalations involve the COO and a functional leader, the operational‑incident definition (OPS‑POL‑001) adds financial‑exposure and safety concerns, whereas the fulfilment‑exception definition (OPS‑SOP‑001) adds recurring control failures and cross‑functional issues as primary drivers."
+    },
+    {
+      "question_id": "RAG-048",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": true,
+      "predicted_abstention": true,
+      "completeness": null,
+      "question": "What is Northstar Retail's exact statutory deadline for paying every supplier invoice after receipt?",
+      "expected_answer": "The supplied knowledge-base documents do not establish one universal statutory payment deadline for every supplier invoice. The invoice processing procedure describes invoice validation and payment controls, but a specific statutory deadline cannot be established from the available evidence.",
+      "generated_answer": "The supplied documentation does not contain any statement specifying a statutory deadline for paying supplier invoices after receipt. None of the provided SOPs, policies, or the financial approval matrix mention such a deadline. Therefore, based on the available documents, the exact statutory payment deadline cannot be determined."
+    },
+    {
+      "question_id": "RAG-049",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "ORG-GOV-001",
+            "page_number": 2
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "ORG-GOV-001",
+            "page_number": 2
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": true,
+      "predicted_abstention": true,
+      "completeness": null,
+      "question": "What is the exact number of warehouse employees currently working at Northstar Retail?",
+      "expected_answer": "The supplied knowledge-base documents do not state the current number of warehouse employees. This information cannot be determined from the available documents.",
+      "generated_answer": "The available documentation does not provide a breakdown of employees by function or location, and it does not state how many warehouse employees are currently working at Northstar Retail. The only staffing figure given is an overall headcount of approximately 320 employees for the entire company [ORG‑GOV‑001, page 2]. Therefore, the exact number of warehouse employees cannot be determined from the supplied documents."
+    },
+    {
+      "question_id": "RAG-050",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": true,
+      "predicted_abstention": true,
+      "completeness": null,
+      "question": "What is the exact current monetary value of Northstar Retail's inventory?",
+      "expected_answer": "The supplied knowledge-base documents describe inventory management and control procedures but do not provide a current inventory valuation. The exact value cannot be determined from the available documents.",
+      "generated_answer": "The available documentation does not contain any information about the monetary value of Northstar Retail Pvt. Ltd.’s inventory. None of the provided sources (e.g., the Financial Approval Matrix, the Organisation Profile, the Inventory Management SOP, the Purchase Order SOP, the Expense Reimbursement Policy, or the Invoice Processing SOP) include a current inventory valuation figure.  \n\n**Conclusion:** The current monetary value of Northstar Retail’s inventory is not specified in the supplied documentation."
+    },
+    {
+      "question_id": "RAG-051",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Unless the appointment letter says otherwise, new permanent employees ordinarily serve six months probation",
+          "Probation may be extended once, normally up to three additional months, when further assessment is reasonably required",
+          "An extension is documented before the original probation ends"
+        ],
+        "missing_facts": [
+          "The reporting manager provides feedback and submits written assessment to HR before the probation end date"
+        ],
+        "completeness": 0.75,
+        "is_complete": false
+      },
+      "question": "What is the standard probation period for a new permanent employee, and under what conditions can it be extended?",
+      "expected_answer": "Unless the appointment letter specifies otherwise, a new permanent employee ordinarily serves a six-month probation period. It may be extended once, normally for up to three additional months, where further assessment is reasonably required. The extension must be documented before the original probation period ends. The reporting manager must provide feedback and submit a written assessment to HR before the probation end date.",
+      "generated_answer": "The standard probation period for a new permanent employee is **six months** unless the appointment letter states otherwise【HR-POL-001-P004-C0015】.  \n\nIt can be **extended once**, typically for **up to three additional months**, when a further assessment of the employee’s performance is reasonably required. The extension must be **documented before the original six‑month period ends** and must follow the HR approval process outlined in the handbook【HR-POL-001-P004-C0015】【HR-SOP-001-P007-C0028】."
+    },
+    {
+      "question_id": "RAG-052",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Planned leave should ordinarily be submitted at least five working days in advance",
+          "The reporting manager reviews coverage, workload, and operational requirements and gives first-level approval",
+          "HR maintains leave balances and verifies entitlement compliance",
+          "Extended or exceptional leave is escalated to the Department Head and HR as appropriate"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "How should an employee request planned leave, and who is responsible for approving leave?",
+      "expected_answer": "Planned leave should ordinarily be submitted at least five working days in advance. The reporting manager reviews team coverage, workload and operational requirements before approving or declining the request. The reporting manager provides first-level approval, while HR maintains leave balances and verifies entitlement compliance. Extended or exceptional leave arrangements should be escalated to the Department Head and HR as appropriate.",
+      "generated_answer": "**Requesting planned leave**\n\n- The employee should submit the planned leave request through the company leave system **at least five working days before the intended start date** (or as early as reasonably possible for longer periods) [HR‑POL‑001‑P006‑C0023].  \n- The request is made by selecting the appropriate leave category (e.g., earned/privilege leave) and obtaining the manager’s approval where practicable [HR‑POL‑001‑P006‑C0022].\n\n**Who approves the leave**\n\n- The **reporting manager** is responsible for the first‑level approval, reviewing team coverage, workload and operational requirements before approving or declining the request [HR‑POL‑001‑P006‑C0023].  \n- HR then maintains the leave balance and verifies that the leave complies with the employee’s entitlement [HR‑POL‑001‑P006‑C0024].  \n- For extended or exceptional leave that exceeds normal delegated authority, the decision is escalated to the Department Head and HR [HR‑POL‑001‑P006‑C0024]."
+    },
+    {
+      "question_id": "RAG-053",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "HR-POL-001",
+            "page_number": 7
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "HR-POL-001",
+            "page_number": 7
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Reporting manager approval is required before adopting a regular remote or hybrid schedule",
+          "Remote work is not an automatic entitlement unless expressly provided by agreement or approved written arrangement"
+        ],
+        "missing_facts": [
+          "Approval considers business needs, role suitability, performance, collaboration, customer commitments, and system access"
+        ],
+        "completeness": 0.6666666666666666,
+        "is_complete": false
+      },
+      "question": "Can an employee adopt a regular hybrid or remote working schedule without manager approval?",
+      "expected_answer": "No. Employees must obtain approval from their reporting manager before adopting a regular remote or hybrid schedule. Approval depends on business needs, role suitability, performance, team collaboration, customer commitments and access to required systems. Remote working is not an automatic employee entitlement unless expressly provided in the employment agreement or another approved written arrangement.",
+      "generated_answer": "No. Employees must obtain approval from their reporting manager before adopting a regular hybrid or remote working schedule; remote work is not an automatic entitlement unless expressly provided in the employment agreement or another approved written arrangement【HR-POL-001, p.7】."
+    },
+    {
+      "question_id": "RAG-054",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Where supported, MFA is enabled for critical business systems, remote access, privileged accounts, and services containing Confidential or Restricted information"
+        ],
+        "missing_facts": [
+          "IT prioritises MFA by system risk and technical feasibility"
+        ],
+        "completeness": 0.5,
+        "is_complete": false
+      },
+      "question": "For which types of systems and accounts must multi-factor authentication be enabled under Northstar's Information Security Policy?",
+      "expected_answer": "MFA must be enabled wherever supported for critical business systems, remote access, privileged accounts, and services containing Confidential or Restricted information. IT prioritises MFA deployment based on system risk and technical feasibility.",
+      "generated_answer": "Multi‑factor authentication must be enabled, wherever the technology allows, for:\n\n* **Critical business systems**  \n* **Remote access**  \n* **Privileged accounts**  \n* **Services that contain confidential or restricted information**  \n\nThese are the system and account categories specified in the Information Security Policy [IT‑POL‑001, §5.2]【Source 1】."
+    },
+    {
+      "question_id": "RAG-055",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "IT-POL-001",
+            "page_number": 8
+          },
+          {
+            "document_id": "SALES-POL-001",
+            "page_number": 7
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "IT-POL-001",
+            "page_number": 8
+          },
+          {
+            "document_id": "SALES-POL-001",
+            "page_number": 7
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Employees must not upload confidential or restricted company information, customer or employee records, source code, credentials, or internal documents to unapproved external services"
+        ],
+        "missing_facts": [
+          "External AI use must follow approved technology and data-handling requirements",
+          "Information must not be submitted to an AI service unapproved for its classification"
+        ],
+        "completeness": 0.3333333333333333,
+        "is_complete": false
+      },
+      "question": "Can employees upload internal business documents, customer records or source code to an unapproved public AI tool?",
+      "expected_answer": "No. Employees must not upload confidential or restricted company information, customer records, employee information, source code, credentials or internal business documents to unapproved cloud storage, public AI tools or other external services. External AI use must comply with approved technology and data-handling requirements. Information must not be submitted if the AI service has not been approved for its classification.",
+      "generated_answer": "No. Employees are prohibited from uploading internal business documents, customer records, source code, or any other confidential or restricted information to an unapproved public AI tool. The information‑security policy explicitly states that such data must not be submitted to unapproved cloud storage or public AI services, and the sales‑operations policy reinforces the ban on uploading confidential customer or company data to unapproved external services【IT-POL-001, p.8】【SALES-POL-001, p.7】."
+    },
+    {
+      "question_id": "RAG-056",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Employees immediately report suspected incidents to IT through the designated channel",
+          "Reports describe the event, affected systems or information, approximate discovery time, and immediate actions taken",
+          "Employees must not conceal incidents, delete evidence, investigate without authorisation, or attempt potentially destructive remediation without IT direction"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What must an employee do after discovering a suspected information security incident, and what actions must they avoid?",
+      "expected_answer": "Employees must report suspected incidents to IT immediately through the designated incident reporting channel. Reports should describe the event, identify affected systems or information, provide the approximate discovery time and state any immediate action already taken. Employees must not conceal incidents, delete relevant evidence, conduct unauthorised investigations or attempt potentially destructive remediation without IT direction.",
+      "generated_answer": "**What the employee must do**\n\n- Report the suspected incident **immediately** to the IT department through the designated incident‑reporting channel.  \n- Include in the report: a description of the event, the system or information affected, the approximate time it was discovered, and any immediate actions already taken.  \n- Also notify the employee’s manager (as required for any suspected data loss or unauthorised disclosure).  \n\n**What the employee must avoid**\n\n- Concealing the incident or deleting any relevant evidence.  \n- Conducting any unauthorised investigations or remediation attempts that could be destructive, unless directed by IT.  \n\n**Sources**\n\n- Reporting requirement, details to include, and prohibited actions: IT‑POL‑001, Section 12.2 [Source 1].  \n- Additional reminder to report suspected data loss or unauthorised disclosure to IT and the manager: HR‑POL‑001, Section 7.4 [Source 5]."
+    },
+    {
+      "question_id": "RAG-057",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "CS-POL-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "CS-POL-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "CS-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "CS-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "CS-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "CS-SOP-001",
+            "page_number": 7
+          },
+          {
+            "document_id": "IT-SOP-002",
+            "page_number": 7
+          },
+          {
+            "document_id": "IT-SOP-002",
+            "page_number": 7
+          },
+          {
+            "document_id": "IT-POL-001",
+            "page_number": 10
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "CS-POL-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "CS-POL-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "CS-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "CS-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "CS-SOP-001",
+            "page_number": 9
+          },
+          {
+            "document_id": "CS-SOP-001",
+            "page_number": 7
+          },
+          {
+            "document_id": "IT-SOP-002",
+            "page_number": 7
+          },
+          {
+            "document_id": "IT-SOP-002",
+            "page_number": 7
+          },
+          {
+            "document_id": "IT-POL-001",
+            "page_number": 10
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Serious complaints are escalated to the Customer Support Manager and relevant Department Head",
+          "Suspected security or privacy incidents are also reported through the IT-POL-001 and applicable incident response process"
+        ],
+        "missing_facts": [
+          "Critical or sensitive matters require immediate escalation to the relevant Functional Executive and responsible control function"
+        ],
+        "completeness": 0.6666666666666666,
+        "is_complete": false
+      },
+      "question": "Who must handle serious complaints and critical or sensitive customer issues, and how must suspected privacy incidents be escalated?",
+      "expected_answer": "Serious complaints, including repeated service failures, significant customer impact, disputed refunds or unresolved complaints, must be escalated to the Customer Support Manager and relevant Department Head. Critical or sensitive matters, such as suspected fraud, privacy incidents, safety concerns or legal threats, require immediate escalation to the relevant Functional Executive and responsible control function. Suspected information security or privacy incidents must also be reported through the process established under IT-POL-001 and the applicable incident response procedure.",
+      "generated_answer": "**Handling responsibility**\n\n| Complaint type | Who must handle / be notified |\n|----------------|------------------------------|\n| **Serious complaints** (repeated failures, significant impact, disputed refunds, etc.) | The **Customer Support Manager** together with the **relevant Department Head** must take ownership of the case【CS‑POL‑001, p.4】. |\n| **Critical or sensitive complaints** (suspected fraud, privacy or security incidents, safety concerns, legal threats, or matters with major reputational or regulatory impact) | They must be **escalated immediately** to the **relevant Functional Executive** (senior authority) and the appropriate **control function**; they are not to be processed through routine support workflows【CS‑POL‑001, p.4】.  The SOP also requires notifying the **Customer Support Manager** and the Functional Executive right away【CS‑SOP‑001, p.9】.  If the issue involves information‑security or privacy, the **CTO** must be notified immediately【CS‑SOP‑001, p.9】. |\n\n**Escalation of suspected privacy (information‑security) incidents**\n\n1. **Immediate notification** – The CTO (or designated incident lead) must be informed as soon as a privacy or information‑security incident is suspected【CS‑SOP‑001, p.9】.  \n2. **Report through the established security process** – The incident is to be reported under **IT‑POL‑001** and handled according to **IT‑SOP‑002** (the information‑security incident‑response SOP)【CS‑SOP‑001, p.7】【IT‑SOP‑002, p.7】.  \n3. **Escalation path** – The incident is escalated promptly to the **CTO** (and, for critical incidents, also to the **CEO**) and to any other relevant management functions (legal, HR, Finance, etc.) as dictated by the incident’s nature【IT‑SOP‑002, p.7】【IT‑POL‑001, p.10】.  \n\nThus, serious complaints are managed by the Customer Support Manager and the appropriate Department Head, while critical or sensitive complaints are escalated immediately to the relevant Functional Executive (and control function) with the CTO specifically notified for any suspected privacy or information‑security incident, following the IT‑POL‑001/IT‑SOP‑002 escalation procedures."
+    },
+    {
+      "question_id": "RAG-058",
+      "citation_evaluation": {
+        "citations": [
+          {
+            "document_id": "CS-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "CS-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "CS-SOP-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "CS-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "CS-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "CS-SOP-001",
+            "page_number": 10
+          },
+          {
+            "document_id": "HR-POL-001",
+            "page_number": 8
+          }
+        ],
+        "valid_citations": [
+          {
+            "document_id": "CS-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "CS-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "CS-SOP-001",
+            "page_number": 4
+          },
+          {
+            "document_id": "CS-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "CS-POL-001",
+            "page_number": 5
+          },
+          {
+            "document_id": "CS-SOP-001",
+            "page_number": 10
+          },
+          {
+            "document_id": "HR-POL-001",
+            "page_number": 8
+          }
+        ],
+        "invalid_citations": [],
+        "citation_validity": 1.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Collect only information reasonably required for the enquiry or transaction",
+          "Verify customer identity before disclosing order details or making sensitive account changes",
+          "Do not disclose customer information to unauthorised people or third parties",
+          "Do not store customer records on personal devices, private email, or unapproved applications",
+          "Immediately report suspected loss, unauthorised access, disclosure, or misuse through the approved incident process"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What safeguards must Customer Support employees follow before disclosing customer information, and what must they do if they suspect that customer information has been compromised?",
+      "expected_answer": "Employees must collect only information reasonably required for the enquiry or transaction, verify customer identity before disclosing order details or making sensitive account changes, and not disclose customer information to unauthorised individuals or third parties. Customer records must not be stored on personal devices, private email accounts or unapproved applications. Suspected loss, unauthorised access, disclosure or misuse of customer information must be reported immediately through the approved incident-reporting process.",
+      "generated_answer": "**Safeguards before disclosing customer information**\n\n1. **Verify the customer’s identity** – employees must confirm the caller’s identity before they reveal order details or make any sensitive account changes. [CS‑POL‑001, p.5]  \n2. **Limit disclosure to authorised individuals** – customer data may only be shared with people who have a legitimate business need and must never be given to unauthorised persons or third‑parties. [CS‑POL‑001, p.5]  \n3. **Collect only what is needed** – only the information reasonably required to handle the enquiry or transaction should be gathered, and unnecessary personal or sensitive data must not be collected. [CS‑SOP‑001, p.4]  \n4. **Use approved systems** – customer records must be stored and accessed only in the authorised customer‑support system or other approved repositories; personal devices, private email accounts, or unapproved applications may not be used. [CS‑POL‑001, p.5]  \n\n**What to do if a compromise is suspected**\n\n- **Report immediately** through the company’s approved incident‑reporting process. The report should go to the information‑security team (or IT) and the employee’s manager as soon as the loss, unauthorised access, disclosure, or misuse is detected. [CS‑POL‑001, p.5]  \n- The same requirement is reinforced for complaint‑related records: any suspected unauthorised access, disclosure, or loss must be reported via the information‑security incident process. [CS‑SOP‑001, p.10]  \n- Employees must also follow the broader confidentiality and data‑handling rules that require prompt reporting of any suspected data loss or unauthorised disclosure to IT and their manager. [HR‑POL‑001, p.8]  \n\n**In short:** verify identity, share only with authorised parties, collect only necessary data, and use only approved systems. If a breach is suspected, report it immediately through the company’s incident‑reporting/information‑security process."
+    },
+    {
+      "question_id": "RAG-059",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Discounts and other concessions operate under an approved pricing or promotion framework",
+          "Employees communicate or apply offers only within delegated authority",
+          "Discounts or concessions outside the framework require approval",
+          "Record the reason, value, and approval for exceptional concessions",
+          "Do not split transactions, misclassify discounts, or use unauthorised codes to bypass controls"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What controls must Sales employees follow before offering a discount or special commercial concession?",
+      "expected_answer": "Discounts, promotional offers, rebates, bundled pricing and other concessions must operate under an approved pricing or promotion framework. Employees may communicate or apply them only within their delegated authority. Discounts or concessions outside the approved framework require approval. Exceptional concessions must have their reason, value and approval recorded. Employees must not split transactions, misclassify discounts or use unauthorised promotional codes to bypass controls.",
+      "generated_answer": "Sales employees may only offer a discount or any other commercial concession after they have satisfied a set of documented controls:\n\n1. **Approved framework** – The discount must be part of an existing, approved pricing or promotion framework. The employee must confirm that the offer is active, applicable, and supported by the approved terms, and verify eligibility, product scope, customer conditions and the validity period【SALES‑POL‑001‑P005‑C0015】.  \n\n2. **Delegated authority** – Employees may apply the discount only within the limits of their delegated authority. If the proposed discount falls outside the approved framework, prior approval must be obtained before it is communicated or applied【SALES‑POL‑001‑P005‑C0015】.  \n\n3. **Financial approval** – Any discount that impacts financial performance must follow the Financial Approval Matrix (FIN‑GOV‑001). The required financial authority must be observed, and the approval evidence must be retained with the quotation or linked sales record【SALES‑SOP‑001‑P005‑C0011】.  \n\n4. **Use of approved price lists and terms** – Sales staff must use only the approved price lists, discount structures, and commercial terms. Any deviation must be referred to the appropriate authorised approver and cannot be approved by the person preparing the quotation【SALES‑SOP‑001‑P005‑C0011】.  \n\n5. **Governance and oversight** – All commercial commitments, including exceptional pricing or concessions, must receive the required approval before being communicated as a confirmed commitment. The Chief Commercial Officer (CCO) oversees sales governance and ensures that material commercial matters are escalated appropriately【SALES‑POL‑001‑P002‑C0004】.  \n\n6. **Record‑keeping and integrity** – The reason, value and approval for any exceptional concession must be recorded. Employees must not split transactions, misclassify discounts, or use unauthorised promotional codes to bypass controls【SALES‑POL‑001‑P005‑C0015】.  \n\n7. **Pricing controls** – Approved price information, including currency, taxes and charges, must be used. No alteration of approved prices or terms is allowed without the required authorisation【SALES‑POL‑001‑P005‑C0014】.  \n\nOnly after these controls are satisfied may a sales employee legally and ethically offer a discount or special commercial concession."
+    },
+    {
+      "question_id": "RAG-060",
+      "citation_evaluation": {
+        "citations": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_validity": 0.0
+      },
+      "expected_abstention": false,
+      "predicted_abstention": false,
+      "completeness": {
+        "matched_facts": [
+          "Verify customer identity and account information and record products, quantities, prices, taxes, and terms",
+          "Confirm payment conditions and financial checks, product availability, and fulfilment feasibility",
+          "Obtain approvals for exceptions or non-standard commitments",
+          "Enter the order into the authorised system with a traceable reference",
+          "Hand complete and accurate sales order information to Operations or the relevant fulfilment function"
+        ],
+        "missing_facts": [],
+        "completeness": 1.0,
+        "is_complete": true
+      },
+      "question": "What must Sales employees verify and record before accepting a customer order, and what information must be handed over to Operations?",
+      "expected_answer": "Sales employees must verify customer identity and account information; record products or services, quantities, prices, taxes and agreed terms; confirm payment conditions and required financial checks; check product availability and fulfilment feasibility; and obtain approvals for exceptions or non-standard commitments. The order must be entered into the authorised system with a traceable reference. Sales orders must then be handed over to Operations or the relevant fulfilment function with complete and accurate information.",
+      "generated_answer": "**What Sales employees must verify and record before a customer order can be accepted**\n\n- **Customer information** – confirm the customer’s identity and the relevant account details.  \n- **Order details** – record the exact products or services, quantities, prices, taxes and the commercial terms that the customer has accepted.  \n- **Payment/credit** – verify the applicable payment conditions and complete any required financial or credit checks.  \n- **Product availability** – check current inventory or sourcing status and validate that the requested items can be fulfilled.  \n- **Feasibility** – ensure the order is feasible from a fulfil‑ment perspective (stock, transport, capacity).  \n- **Approvals** – obtain any required commercial or exception approvals for non‑standard commitments.  \n- **System entry** – enter the complete order into the authorised order‑management system and assign a traceable reference.  \n\nThese steps are required so that the order can be marked as “accepted” only after all checks, approvals, availability validation and payment verification are completed【Source 1, p.6】; product‑information and availability checks are specifically called out in the policy【Source 3, p.4】; and the SOP reiterates that the order may be marked accepted only after the required order checks, commercial approvals, availability validation and payment/credit verification have been completed【Source 2, p.7】.\n\n---\n\n**Information that must be handed over to Operations**\n\nWhen the order is accepted, the Sales Executive must provide Operations with a complete hand‑over package that includes:\n\n1. **Order identity** – internal order number, customer details and order date.  \n2. **Order contents** – product codes, descriptions, quantities and any approved specifications.  \n3. **Commercial records** – approved quotation, customer acceptance, prices, discounts and all relevant approvals.  \n4. **Payment status** – finance verification outcome and any applicable payment or credit conditions.  \n5. **Delivery details** – delivery address, requested delivery date, any confirmed commitments and the contact person.  \n6. **Special instructions** – approved packaging, handling, labelling or other fulfil‑ment requirements.  \n7. **Exceptions** – any open issues, approved deviations, dependencies and relevant escalation records.  \n\nThese hand‑over items are listed in the SOP “Handover to Operations” section【Source 6, p.7】."
+    }
+  ]
+}

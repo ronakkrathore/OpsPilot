@@ -1,6 +1,4 @@
-
 from typing import Any
-
 from opspilot.tools.dbhub_client import DBHubClient
 
 
@@ -184,4 +182,3 @@ class SchemaInspector:
             }
 
         return schema_metadata
-
