@@ -219,3 +219,63 @@ def test_mapper_converts_rag_source_references():
     assert response.sources[0].document_id == "FIN-GOV-001"
     assert response.sources[0].filename == "finance_policy.pdf"
     assert response.sources[0].page_start == 2
+
+
+def test_analyst_empty_answer_is_failure():
+    result = {
+        "route": "analyst",
+        "analyst_result": {
+            "final_answer": "",
+            "error": "",
+        },
+        "final_answer": "",
+        "sources": [],
+        "error": "",
+    }
+
+    response = map_supervisor_response("Show revenue.", result)
+
+    assert response.status == "error"
+
+
+def test_rag_empty_answer_is_failure():
+    result = {
+        "route": "rag",
+        "rag_result": {
+            "final_answer": "",
+            "sources": [],
+            "error": "",
+        },
+        "final_answer": "",
+        "sources": [],
+        "error": "",
+    }
+
+    response = map_supervisor_response("Explain expenses.", result)
+
+    assert response.status == "error"
+
+
+def test_both_with_empty_analyst_answer_is_partial():
+    result = {
+        "route": "both",
+        "analyst_result": {
+            "final_answer": "",
+            "error": "",
+        },
+        "rag_result": {
+            "final_answer": "Approval is required.",
+            "sources": [],
+            "error": "",
+        },
+        "final_answer": "Approval is required.",
+        "sources": [],
+        "error": "",
+    }
+
+    response = map_supervisor_response(
+        "Analyze business and policy data.",
+        result,
+    )
+
+    assert response.status == "partial"

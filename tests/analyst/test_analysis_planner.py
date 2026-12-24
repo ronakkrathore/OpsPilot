@@ -16,7 +16,9 @@ def planner(mock_llm):
 async def test_plans_sql_only(planner, mock_llm):
     mock_llm.generate.return_value = json.dumps({
         "analysis_mode": "sql_only",
-        "analysis_plan": "Calculate total revenue using SQL aggregation.",
+        "analysis_plan": "Retrieve and aggregate revenue data using SQL.",
+        "visualization_required": False,
+        "visualization_type": None,
     })
 
     result = await planner.plan("What is the total revenue?")
@@ -29,7 +31,9 @@ async def test_plans_sql_only(planner, mock_llm):
 async def test_plans_sql_python(planner, mock_llm):
     mock_llm.generate.return_value = json.dumps({
         "analysis_mode": "sql_python",
-        "analysis_plan": "Retrieve sales data and perform statistical analysis.",
+        "analysis_plan": "Retrieve records and perform statistical analysis.",
+        "visualization_required": False,
+        "visualization_type": None,
     })
 
     result = await planner.plan("Analyze sales trends using statistical methods.")
@@ -87,6 +91,8 @@ async def test_iqr_analysis_instructs_planner_to_use_sql_python(
             "Retrieve order totals and calculate IQR bounds "
             "and outliers using Python."
         ),
+        "visualization_required": False,
+        "visualization_type": None,
     })
 
     result = await planner.plan(
@@ -100,3 +106,24 @@ async def test_iqr_analysis_instructs_planner_to_use_sql_python(
     assert "Statistical analysis must use sql_python" in prompt
     assert "IQR" in prompt
     assert "Python should perform the statistical calculations" in prompt
+
+@pytest.mark.asyncio
+async def test_plans_bar_visualization(planner, mock_llm):
+    mock_llm.generate.return_value = json.dumps({
+        "analysis_mode": "sql_only",
+        "analysis_plan": "Aggregate order counts by status.",
+        "visualization_required": True,
+        "visualization_type": "bar",
+    })
+
+    result = await planner.plan(
+        "Show me a bar chart of orders by status."
+    )
+
+    assert result["analysis_mode"] == "sql_only"
+    assert result["visualization_required"] is True
+    assert result["visualization_type"] == "bar"
+
+    prompt = mock_llm.generate.await_args.args[0]
+    assert "VISUALIZATION POLICY" in prompt
+    assert "bar" in prompt

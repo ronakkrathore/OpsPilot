@@ -5,7 +5,8 @@ import pytest
 from opspilot.rag.retriever import (
     RetrievedChunk,
     retrieve_candidates,
-    retrieve_reranked_chunks
+    retrieve_reranked_chunks,
+    retrieve_chunks
 )
 
 
@@ -341,3 +342,182 @@ def test_reranked_retrieval_rejects_invalid_parameters():
             top_k=5,
             candidate_pool_size=3,
         )
+
+
+@patch("opspilot.rag.retriever.get_rag_connection")
+def test_retrieve_chunks_baseline_retrieval(
+    mock_connection,
+    fake_embedding_model,
+    fake_database_row,
+):
+    mock_conn = MagicMock()
+    mock_cursor = MagicMock()
+    mock_connection.return_value.__enter__.return_value = mock_conn
+    mock_conn.cursor.return_value.__enter__.return_value = mock_cursor
+    mock_cursor.fetchall.return_value = [fake_database_row]
+
+    results = retrieve_chunks(
+        "How are refunds handled?",
+        embedding_model=fake_embedding_model,
+        top_k=5,
+    )
+
+    assert len(results) == 1
+    assert results[0].chunk_id == "CS-POL-001-P001-C0000"
+    assert results[0].similarity == pytest.approx(0.92)
+
+    query = mock_cursor.execute.call_args.args[0]
+    params = mock_cursor.execute.call_args.args[1]
+
+    assert "ORDER BY c.embedding <=>" in query
+    assert "ROW_NUMBER()" not in query
+    assert params[2] == 5
+
+
+@patch("opspilot.rag.retriever.get_rag_connection")
+def test_retrieve_chunks_diversified_retrieval(
+    mock_connection,
+    fake_embedding_model,
+    fake_database_row,
+):
+    mock_conn = MagicMock()
+    mock_cursor = MagicMock()
+    mock_connection.return_value.__enter__.return_value = mock_conn
+    mock_conn.cursor.return_value.__enter__.return_value = mock_cursor
+    mock_cursor.fetchall.return_value = [fake_database_row]
+
+    results = retrieve_chunks(
+        "How are refunds handled?",
+        embedding_model=fake_embedding_model,
+        top_k=5,
+        candidate_pool_size=30,
+    )
+
+    assert len(results) == 1
+
+    query = mock_cursor.execute.call_args.args[0]
+    params = mock_cursor.execute.call_args.args[1]
+
+    assert "ROW_NUMBER()" in query
+    assert "PARTITION BY document_id" in query
+    assert params == (
+        [0.1] * 384,
+        [0.1] * 384,
+        30,
+        5,
+    )
+
+
+def test_retrieve_chunks_rejects_empty_question():
+    with pytest.raises(ValueError, match="empty"):
+        retrieve_chunks("   ")
+
+
+def test_retrieve_chunks_rejects_invalid_top_k():
+    with pytest.raises(ValueError, match="top_k"):
+        retrieve_chunks("Test question", top_k=0)
+
+
+def test_retrieve_chunks_rejects_candidate_pool_smaller_than_top_k():
+    with pytest.raises(ValueError, match="candidate_pool_size"):
+        retrieve_chunks(
+            "Test question",
+            top_k=5,
+            candidate_pool_size=3,
+        )
+
+
+def test_retrieve_chunks_rejects_wrong_embedding_dimension(
+    fake_embedding_model,
+):
+    fake_embedding_model.embed_text.return_value = [0.1] * 100
+
+    with pytest.raises(ValueError, match="384"):
+        retrieve_chunks(
+            "Test question",
+            embedding_model=fake_embedding_model,
+        )
+
+
+@patch("opspilot.rag.retriever.get_rag_connection")
+def test_retrieve_chunks_returns_empty_when_no_matches(
+    mock_connection,
+    fake_embedding_model,
+):
+    mock_conn = MagicMock()
+    mock_cursor = MagicMock()
+    mock_connection.return_value.__enter__.return_value = mock_conn
+    mock_conn.cursor.return_value.__enter__.return_value = mock_cursor
+    mock_cursor.fetchall.return_value = []
+
+    results = retrieve_chunks(
+        "Unknown question",
+        embedding_model=fake_embedding_model,
+    )
+
+    assert results == []
+
+
+@patch("opspilot.rag.retriever.EmbeddingModel")
+@patch("opspilot.rag.retriever.get_rag_connection")
+def test_retrieve_chunks_creates_default_embedding_model(
+    mock_connection,
+    mock_embedding_class,
+    fake_database_row,
+):
+    mock_conn = MagicMock()
+    mock_cursor = MagicMock()
+    mock_connection.return_value.__enter__.return_value = mock_conn
+    mock_conn.cursor.return_value.__enter__.return_value = mock_cursor
+    mock_cursor.fetchall.return_value = [fake_database_row]
+
+    model = mock_embedding_class.return_value
+    model.embed_text.return_value = [0.1] * 384
+
+    results = retrieve_chunks("Test question")
+
+    mock_embedding_class.assert_called_once()
+    model.embed_text.assert_called_once_with("Test question")
+    assert len(results) == 1
+
+
+@patch("opspilot.rag.retriever.get_rag_connection")
+def test_retrieve_chunks_maps_all_database_fields(
+    mock_connection,
+    fake_embedding_model,
+):
+    mock_conn = MagicMock()
+    mock_cursor = MagicMock()
+    mock_connection.return_value.__enter__.return_value = mock_conn
+    mock_conn.cursor.return_value.__enter__.return_value = mock_cursor
+
+    mock_cursor.fetchall.return_value = [
+        (
+            "chunk-1",
+            "doc-1",
+            "policy.pdf",
+            "finance",
+            3,
+            4,
+            None,
+            "Policy content",
+            0.876,
+        )
+    ]
+
+    result = retrieve_chunks(
+        "Test question",
+        embedding_model=fake_embedding_model,
+    )[0]
+
+    assert result == RetrievedChunk(
+        chunk_id="chunk-1",
+        document_id="doc-1",
+        filename="policy.pdf",
+        department="finance",
+        page_start=3,
+        page_end=4,
+        section_heading=None,
+        text="Policy content",
+        similarity=pytest.approx(0.876),
+    )

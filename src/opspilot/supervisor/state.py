@@ -15,6 +15,7 @@ class SupervisorState(TypedDict, total=False):
     # Agent outputs
     analyst_result: dict[str, Any]
     rag_result: dict[str, Any]
+    visualization: dict[str, Any] | None
 
     # Final response
     final_answer: str

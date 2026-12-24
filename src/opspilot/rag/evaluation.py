@@ -169,6 +169,8 @@ def evaluate_retrieval(
     if not answerable_questions:
         raise ValueError("Evaluation dataset has no answerable questions.")
 
+   
+
     metrics: dict[str, dict[str, float | None]] = {}
 
     for k in ks:
@@ -185,6 +187,18 @@ def evaluate_retrieval(
                 raise ValueError(
                     f"{question_id} is answerable but has no expected sources."
                 )
+
+            answerable_ids = {
+                    question["id"]
+                    for question in answerable_questions
+                }
+            
+            missing_ids = answerable_ids - set(retrieved_by_question)
+            
+            if missing_ids:
+                    raise ValueError(
+                        f"Missing retrieval results for questions: {sorted(missing_ids)}"
+                    )
 
             retrieved_chunks = retrieved_by_question.get(question_id, [])
 

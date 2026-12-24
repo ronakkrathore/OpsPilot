@@ -81,6 +81,8 @@ async def test_analyst_graph_sql_only_execution():
     planner.plan = AsyncMock(return_value={
         "analysis_mode": "sql_only",
         "analysis_plan": "Calculate total order revenue.",
+        "visualization_required": False,
+        "visualization_type": None,
     })
 
     sql_generator = Mock(spec=SQLQueryGenerator)
@@ -155,6 +157,8 @@ async def test_analyst_graph_sql_python_execution():
     planner.plan = AsyncMock(return_value={
         "analysis_mode": "sql_python",
         "analysis_plan": "Calculate the average and standard deviation of order amounts.",
+        "visualization_required": False,
+        "visualization_type": None,
     })
 
     sql_generator = Mock(spec=SQLQueryGenerator)
@@ -231,6 +235,8 @@ async def test_analyst_graph_handles_python_execution_failure():
     planner.plan = AsyncMock(return_value={
         "analysis_mode": "sql_python",
         "analysis_plan": "Calculate average order amount.",
+        "visualization_required": False,
+        "visualization_type": None,
     })
 
     sql_generator = Mock(spec=SQLQueryGenerator)
@@ -391,6 +397,8 @@ async def test_analyst_graph_retries_failed_sql_execution():
     planner.plan = AsyncMock(return_value={
         "analysis_mode": "sql_only",
         "analysis_plan": "Calculate total order revenue.",
+        "visualization_required": False,
+        "visualization_type": None,
     })
 
     sql_generator = Mock(spec=SQLQueryGenerator)
@@ -466,6 +474,8 @@ async def test_analyst_graph_stops_after_max_sql_retries():
     planner.plan = AsyncMock(return_value={
         "analysis_mode": "sql_only",
         "analysis_plan": "Calculate total order revenue.",
+        "visualization_required": False,
+        "visualization_type": None,
     })
 
     sql_generator = Mock(spec=SQLQueryGenerator)

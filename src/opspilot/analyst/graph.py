@@ -9,6 +9,7 @@ from opspilot.analyst.nodes import (
     create_plan_analysis_node,
     create_schema_discovery_node,
     create_final_response_node,
+    create_visualization_node
 )
 from opspilot.analyst.python_sandbox import PythonSandbox
 from opspilot.analyst.schema_inspector import SchemaInspector
@@ -104,6 +105,14 @@ def route_after_python_execution(state: AnalystState) -> str:
 
     return "error"
 
+def route_after_visualization_check(state: AnalystState) -> str:
+    """Determine whether chart generation is required."""
+
+    if state.get("visualization_required") is True:
+        return "visualize"
+
+    return "skip"
+
 def create_error_response(state: AnalystState) -> dict:
     """Create a user-friendly response for analysis failures."""
 
@@ -166,6 +175,16 @@ def build_analyst_graph(
         create_execute_python_node(python_sandbox),
     )
 
+    builder.add_node(
+        "check_visualization",
+        lambda state: {},
+    )
+
+    builder.add_node(
+        "generate_visualization",
+        create_visualization_node(llm),
+    )
+
     builder.add_node("final_response", create_final_response_node(llm))
     builder.add_node("check_analysis_mode", lambda state: {})
     builder.add_node("error_response", create_error_response)
@@ -211,7 +230,7 @@ def build_analyst_graph(
         "check_analysis_mode",
         route_after_sql_success,
         {
-            "sql_only": "final_response",
+            "sql_only": "check_visualization",
             "sql_python": "generate_python",
             "error": "error_response",
         },
@@ -222,10 +241,20 @@ def build_analyst_graph(
         "execute_python",
         route_after_python_execution,
         {
-            "success": "final_response",
+            "success": "check_visualization",
             "error": "error_response",
         },
     )
+    builder.add_conditional_edges(
+        "check_visualization",
+        route_after_visualization_check,
+        {
+            "visualize": "generate_visualization",
+            "skip": "final_response",
+        },
+    )
+
+    builder.add_edge("generate_visualization", "final_response")
     builder.add_edge("error_response", END)
     builder.add_edge("final_response", END)
 

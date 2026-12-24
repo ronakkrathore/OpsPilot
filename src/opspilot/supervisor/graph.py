@@ -42,6 +42,7 @@ def build_supervisor_graph(
 
             return {
                 "analyst_result": result,
+                "visualization": result.get("visualization"),
                 "final_answer": result.get("final_answer", ""),
                 "sources": [],
                 "error": result.get("error", ""),
@@ -50,6 +51,7 @@ def build_supervisor_graph(
         except Exception as exc:
             return {
                 "analyst_result": {},
+                "visualization": None,
                 "final_answer": "I couldn't complete the business data analysis.",
                 "sources": [],
                 "error": f"Analyst execution failed: {exc}",
@@ -64,11 +66,13 @@ def build_supervisor_graph(
                 "final_answer": result["final_answer"],
                 "sources": result["sources"],
                 "error": result.get("error", ""),
+                "visualization": None,
             }
 
         except Exception as exc:
             return {
                 "rag_result": {},
+                "visualization": None,
                 "final_answer": "I couldn't retrieve an answer from internal documentation.",
                 "sources": [],
                 "error": f"RAG execution failed: {exc}",
@@ -113,6 +117,7 @@ def build_supervisor_graph(
         return {
             "analyst_result": combined_result["analyst_result"],
             "rag_result": combined_result["rag_result"],
+            "visualization": combined_result["analyst_result"].get("visualization"),
             "final_answer": answer,
             "sources": combined_result["rag_result"].get("sources", []),
             "error": "; ".join(combined_result["errors"]),

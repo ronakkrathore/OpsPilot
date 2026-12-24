@@ -21,7 +21,8 @@ class ExtractedDocument:
             page for page in self.pages if page
         ).strip()
 
-
+class PDFExtractionError(Exception):
+    """Raised when a PDF cannot be extracted."""
 
 def extract_pdf(pdf_path: Path) -> ExtractedDocument:
     """

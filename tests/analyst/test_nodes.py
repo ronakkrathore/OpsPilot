@@ -9,6 +9,8 @@ from opspilot.analyst.schema_inspector import SchemaInspector
 from opspilot.analyst.nodes import create_schema_discovery_node
 from opspilot.analyst.sql_executor import SQLExecutor
 from opspilot.analyst.nodes import create_execute_sql_node
+from src.opspilot.analyst.nodes import create_visualization_node
+
 
 @pytest.mark.asyncio
 async def test_plan_analysis_node():
@@ -16,6 +18,8 @@ async def test_plan_analysis_node():
     planner.plan.return_value = {
         "analysis_mode": "sql_only",
         "analysis_plan": "Calculate total revenue.",
+        "visualization_required": False,
+        "visualization_type": None,
     }
 
     node = create_plan_analysis_node(planner)
@@ -27,6 +31,9 @@ async def test_plan_analysis_node():
     assert result == {
         "analysis_mode": "sql_only",
         "analysis_plan": "Calculate total revenue.",
+        "visualization_required": False,
+        "visualization_type": None,
+        "visualization": None,
     }
 
     planner.plan.assert_awaited_once_with(
@@ -724,3 +731,263 @@ async def test_execute_python_node_handles_empty_sql_results(mock_sandbox):
     assert "returned no rows" in result["python_result"]["error"]
 
     mock_sandbox.execute.assert_not_called()
+
+
+import pytest
+from unittest.mock import AsyncMock
+
+from src.opspilot.analyst.nodes import create_visualization_node
+
+
+def visualization_state(**overrides):
+    state = {
+        "question": "What is the revenue by region?",
+        "visualization_required": True,
+        "visualization_type": "bar",
+        "sql_result": {
+            "success": True,
+            "columns": ["region", "revenue"],
+            "rows": [
+                {"region": "North", "revenue": 1000},
+                {"region": "South", "revenue": 1500},
+            ],
+        },
+    }
+    state.update(overrides)
+    return state
+
+
+VALID_VISUALIZATION_JSON = """
+{
+    "title": "Revenue by Region",
+    "description": "Revenue distribution across regions",
+    "x_axis": {
+        "field": "region",
+        "label": "Region",
+        "data_type": "category"
+    },
+    "y_axis": {
+        "field": "revenue",
+        "label": "Revenue",
+        "data_type": "number"
+    },
+    "series": [],
+    "config": {}
+}
+"""
+
+
+@pytest.mark.asyncio
+async def test_visualization_not_required():
+    llm = AsyncMock()
+    node = create_visualization_node(llm)
+
+    result = await node(
+        visualization_state(visualization_required=False)
+    )
+
+    assert result == {"visualization": None}
+    llm.generate_json.assert_not_called()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "sql_result",
+    [
+        None,
+        "invalid",
+        {},
+        {"success": False},
+    ],
+)
+async def test_visualization_skips_unavailable_sql_results(sql_result):
+    llm = AsyncMock()
+    node = create_visualization_node(llm)
+
+    result = await node(
+        visualization_state(sql_result=sql_result)
+    )
+
+    assert result == {"visualization": None}
+    llm.generate_json.assert_not_called()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "rows",
+    [
+        None,
+        "invalid",
+        [],
+    ],
+)
+async def test_visualization_skips_invalid_or_empty_rows(rows):
+    llm = AsyncMock()
+    node = create_visualization_node(llm)
+
+    sql_result = visualization_state()["sql_result"]
+    sql_result["rows"] = rows
+
+    result = await node(
+        visualization_state(sql_result=sql_result)
+    )
+
+    assert result == {"visualization": None}
+    llm.generate_json.assert_not_called()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "columns",
+    [
+        None,
+        "invalid",
+        [],
+    ],
+)
+async def test_visualization_skips_invalid_or_empty_columns(columns):
+    llm = AsyncMock()
+    node = create_visualization_node(llm)
+
+    sql_result = visualization_state()["sql_result"]
+    sql_result["columns"] = columns
+
+    result = await node(
+        visualization_state(sql_result=sql_result)
+    )
+
+    assert result == {"visualization": None}
+    llm.generate_json.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_visualization_generates_valid_chart():
+    llm = AsyncMock()
+    llm.generate_json.return_value = VALID_VISUALIZATION_JSON
+
+    node = create_visualization_node(llm)
+    result = await node(visualization_state())
+
+    chart = result["visualization"]["charts"][0]
+
+    assert chart["chart_type"] == "bar"
+    assert chart["title"] == "Revenue by Region"
+    assert chart["x_axis"]["field"] == "region"
+    assert chart["y_axis"]["field"] == "revenue"
+    assert chart["data"] == visualization_state()["sql_result"]["rows"]
+    assert chart["series"] == []
+
+    llm.generate_json.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_visualization_parses_markdown_fenced_json():
+    llm = AsyncMock()
+    llm.generate_json.return_value = (
+        "```json\n" + VALID_VISUALIZATION_JSON + "\n```"
+    )
+
+    node = create_visualization_node(llm)
+    result = await node(visualization_state())
+
+    assert result["visualization"] is not None
+    assert result["visualization"]["charts"][0]["title"] == (
+        "Revenue by Region"
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "response",
+    [
+        "",
+        "   ",
+        None,
+        "not valid json",
+        "```json\ninvalid json\n```",
+    ],
+)
+async def test_visualization_handles_empty_or_malformed_response(response):
+    llm = AsyncMock()
+    llm.generate_json.return_value = response
+
+    node = create_visualization_node(llm)
+    result = await node(visualization_state())
+
+    assert result == {"visualization": None}
+
+
+@pytest.mark.asyncio
+async def test_visualization_handles_invalid_chart_metadata():
+    llm = AsyncMock()
+    llm.generate_json.return_value = """
+    {
+        "description": "Missing required title",
+        "x_axis": {
+            "field": "region",
+            "label": "Region"
+        }
+    }
+    """
+
+    node = create_visualization_node(llm)
+    result = await node(visualization_state())
+
+    assert result == {"visualization": None}
+
+
+@pytest.mark.asyncio
+async def test_visualization_rejects_unavailable_axis_field():
+    llm = AsyncMock()
+    llm.generate_json.return_value = VALID_VISUALIZATION_JSON.replace(
+        '"field": "region"',
+        '"field": "unknown_region"',
+        1,
+    )
+
+    node = create_visualization_node(llm)
+    result = await node(visualization_state())
+
+    assert result == {"visualization": None}
+
+
+@pytest.mark.asyncio
+async def test_visualization_rejects_unavailable_series_field():
+    llm = AsyncMock()
+    llm.generate_json.return_value = """
+    {
+        "title": "Revenue by Region",
+        "x_axis": {
+            "field": "region",
+            "label": "Region",
+            "data_type": "category"
+        },
+        "y_axis": {
+            "field": "revenue",
+            "label": "Revenue",
+            "data_type": "number"
+        },
+        "series": [
+            {
+                "field": "unknown_metric",
+                "label": "Unknown Metric"
+            }
+        ]
+    }
+    """
+
+    node = create_visualization_node(llm)
+    result = await node(visualization_state())
+
+    assert result == {"visualization": None}
+
+
+@pytest.mark.asyncio
+async def test_visualization_handles_llm_exception():
+    llm = AsyncMock()
+    llm.generate_json.side_effect = RuntimeError("LLM unavailable")
+
+    node = create_visualization_node(llm)
+    result = await node(visualization_state())
+
+    assert result == {"visualization": None}

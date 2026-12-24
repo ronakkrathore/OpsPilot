@@ -7,6 +7,9 @@ from opspilot.analyst.sql_executor import SQLExecutor
 import asyncio
 from opspilot.analyst.python_sandbox import PythonSandbox
 import logging
+import json
+
+from opspilot.visualization.schemas import VisualizationSpec
 
 logger = logging.getLogger(__name__)
 
@@ -128,9 +131,18 @@ def create_plan_analysis_node(planner: AnalysisPlanner):
             plan["analysis_mode"],
         )
 
+        logger.info(
+            "Analyst visualization required: %s (type=%s)",
+            plan["visualization_required"],
+            plan["visualization_type"],
+        )
+
         return {
             "analysis_mode": plan["analysis_mode"],
             "analysis_plan": plan["analysis_plan"],
+            "visualization_required": plan["visualization_required"],
+            "visualization_type": plan["visualization_type"],
+            "visualization": None,
         }
 
     return plan_analysis
@@ -389,16 +401,27 @@ def create_final_response_node(llm: Any):
             ANALYSIS RESULTS:
             {analysis_results}
 
+            
             INSTRUCTIONS:
             1. Identify every metric, statistic, or finding requested in the question.
             2. Extract the corresponding values from the analysis results.
-            3. Present every requested numerical result explicitly.
+            3. Present requested numerical results explicitly when useful.
             4. Use clear labels and appropriate numerical precision.
-            5. Explain what the results represent without inventing conclusions.
+            5. Explain important trends and findings without inventing conclusions.
             6. If a requested value is unavailable, explicitly state that.
             7. Do not omit a requested metric.
             8. Do not generate SQL or Python code.
             9. Use concise, professional business language.
+            10. NEVER generate ASCII charts, text-based graphs, bar diagrams,
+                line diagrams, or visual representations using characters.
+            11. Do not reproduce chart data as a textual diagram.
+            12. When the question requests a visualization, provide only a brief
+                written interpretation of the data and its key trends.
+            13. Do not create a separate chart heading or describe how a chart
+                should look. The frontend handles chart rendering.
+            14. Do not invent trends, seasonal patterns, or explanations that
+                cannot be supported by the supplied results.
+
 
             Before responding, verify that every part of the business question has been answered.
 
@@ -406,6 +429,7 @@ def create_final_response_node(llm: Any):
             """
 
         response = await llm.generate(prompt)
+
 
         if not isinstance(response, str) or not response.strip():
             raise ValueError("Final response generator returned an empty response")
@@ -415,3 +439,158 @@ def create_final_response_node(llm: Any):
         }
 
     return generate_final_response
+
+
+def create_visualization_node(llm: Any):
+    """Create a node that generates chart metadata from SQL results."""
+
+    async def generate_visualization(state: AnalystState) -> dict:
+        logger.info(
+            "Visualization node entered: required=%s, type=%s",
+            state.get("visualization_required"),
+            state.get("visualization_type"),
+        )
+        if state.get("visualization_required") is not True:
+            return {"visualization": None}
+
+        chart_type = state.get("visualization_type")
+        sql_result = state.get("sql_result")
+
+        if not isinstance(sql_result, dict) or sql_result.get("success") is not True:
+            logger.warning("Visualization skipped: SQL results unavailable")
+            return {"visualization": None}
+
+        rows = sql_result.get("rows")
+        columns = sql_result.get("columns")
+
+        if not isinstance(rows, list) or not rows:
+            logger.warning("Visualization skipped: SQL results contain no rows")
+            return {"visualization": None}
+
+        if not isinstance(columns, list) or not columns:
+            logger.warning("Visualization skipped: SQL result columns unavailable")
+            return {"visualization": None}
+
+        try:
+            prompt = f"""
+            You are an expert data visualization designer.
+
+            Generate chart metadata for an enterprise analytics application.
+
+            BUSINESS QUESTION:
+            {state.get("question")}
+
+            PLANNED CHART TYPE:
+            {chart_type}
+
+            AVAILABLE DATA COLUMNS:
+            {columns}
+
+            SAMPLE DATA (first 5 rows):
+            {rows[:5]}
+
+            INSTRUCTIONS:
+            1. Use exactly the planned chart type.
+            2. Select appropriate fields for the chart axes.
+            3. Use only fields present in the available columns.
+            4. Choose clear, business-friendly axis labels.
+            5. Set appropriate data types: number, category, or date.
+            6. Define series only when needed.
+            7. Do not generate or modify data values.
+            8. Do not invent fields or metrics.
+            9. Keep the title concise and descriptive.
+            10. Return valid JSON only, without Markdown fences.
+
+            REQUIRED JSON STRUCTURE:
+            {{
+                "title": "Chart title",
+                "description": "Short chart description",
+                "x_axis": {{
+                    "field": "column_name",
+                    "label": "Axis label",
+                    "data_type": "category"
+                }},
+                "y_axis": {{
+                    "field": "column_name",
+                    "label": "Axis label",
+                    "data_type": "number"
+                }},
+                "series": [],
+                "config": {{}}
+            }}
+
+            For a histogram or boxplot, use the numeric field as the y_axis.
+            For a scatter plot, use numeric fields for both axes.
+            For a heatmap, select appropriate categorical axes and a numeric value field.
+            """
+
+            response = await llm.generate_json(prompt)
+            logger.info(
+                "Visualization JSON response: %s",
+                response,
+            )
+
+            if not isinstance(response, str) or not response.strip():
+                raise ValueError("Visualization generator returned an empty response")
+
+            content = response.strip()
+
+            if content.startswith("```"):
+                content = content.split("\n", 1)[1]
+                content = content.rsplit("```", 1)[0].strip()
+
+            logger.info("Parsing visualization JSON")
+            metadata = json.loads(content)
+            logger.info("Visualization metadata parsed successfully")
+
+            chart_data = {
+                "chart_type": chart_type,
+                "title": metadata["title"],
+                "description": metadata.get("description"),
+                "x_axis": metadata.get("x_axis"),
+                "y_axis": metadata.get("y_axis"),
+                "series": metadata.get("series", []),
+                "data": rows,
+                "config": metadata.get("config", {}),
+            }
+
+            visualization_spec = VisualizationSpec.model_validate(chart_data)
+            logger.info("Visualization schema validation passed")
+
+            # Ensure every referenced field exists in the actual SQL results.
+            available_columns = set(columns)
+
+            referenced_fields = []
+
+            if visualization_spec.x_axis:
+                referenced_fields.append(visualization_spec.x_axis.field)
+
+            if visualization_spec.y_axis:
+                referenced_fields.append(visualization_spec.y_axis.field)
+
+            referenced_fields.extend(
+                series.field for series in visualization_spec.series
+            )
+
+            invalid_fields = set(referenced_fields) - available_columns
+
+            if invalid_fields:
+                raise ValueError(
+                    f"Visualization references unavailable columns: {invalid_fields}"
+                )
+
+            logger.info("Visualization generated successfully")
+
+            return {
+                "visualization": {
+                    "charts": [
+                        visualization_spec.model_dump(mode="json")
+                    ]
+                }
+            }
+
+        except Exception:
+            logger.exception("Visualization generation failed")
+            return {"visualization": None}
+
+    return generate_visualization

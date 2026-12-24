@@ -1,10 +1,24 @@
+
 from opspilot.api.schemas import QueryResponse, SourceResponse
+from opspilot.visualization.schemas import VisualizationResult
+
+
+def _specialist_succeeded(result: dict) -> bool:
+    return (
+        isinstance(result, dict)
+        and isinstance(result.get("final_answer"), str)
+        and bool(result["final_answer"].strip())
+        and not result.get("error")
+    )
 
 
 def map_supervisor_response(
     question: str,
     result: dict,
 ) -> QueryResponse:
+    if not isinstance(result, dict):
+        raise TypeError("Supervisor result must be a dictionary.")
+
     route = result.get("route", "clarification")
     error = result.get("error") or None
 
@@ -12,14 +26,8 @@ def map_supervisor_response(
     rag_result = result.get("rag_result") or {}
 
     if route == "both":
-        analyst_ok = (
-            bool(analyst_result)
-            and not analyst_result.get("error")
-        )
-        rag_ok = (
-            bool(rag_result)
-            and not rag_result.get("error")
-        )
+        analyst_ok = _specialist_succeeded(analyst_result)
+        rag_ok = _specialist_succeeded(rag_result)
 
         if analyst_ok and rag_ok:
             status = "success"
@@ -30,18 +38,16 @@ def map_supervisor_response(
 
     elif route == "analyst":
         status = (
-            "error"
-            if error or not analyst_result
-            or analyst_result.get("error")
-            else "success"
+            "success"
+            if not error and _specialist_succeeded(analyst_result)
+            else "error"
         )
 
     elif route == "rag":
         status = (
-            "error"
-            if error or not rag_result
-            or rag_result.get("error")
-            else "success"
+            "success"
+            if not error and _specialist_succeeded(rag_result)
+            else "error"
         )
 
     else:
@@ -54,6 +60,13 @@ def map_supervisor_response(
         for source in (result.get("sources") or [])
     ]
 
+    visualization_data = result.get("visualization")
+    visualization = (
+        VisualizationResult.model_validate(visualization_data)
+        if visualization_data is not None
+        else None
+    )
+
     return QueryResponse(
         question=question,
         route=route,
@@ -61,4 +74,6 @@ def map_supervisor_response(
         final_answer=result.get("final_answer", ""),
         sources=sources,
         error=error,
+        visualization=visualization,
     )
+

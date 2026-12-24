@@ -38,6 +38,11 @@ def extract_document_metadata(
 ) -> DocumentMetadata:
     """Extract and validate document-control metadata."""
 
+    if not document.pages or not document.pages[0].strip():
+        raise ValueError(
+            f"{document.document_id}: Cannot extract metadata from an empty first page."
+        )
+
     first_page = document.pages[0]
 
     document_id = (

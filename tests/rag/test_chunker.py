@@ -1,8 +1,15 @@
-from opspilot.rag.chunker import chunk_document
 from opspilot.rag.pdf_extractor import ExtractedDocument
-from opspilot.rag.chunker import _is_heading
-from opspilot.rag.chunker import _is_repeated_header
-
+from opspilot.rag.chunker import (
+    chunk_document,
+    chunk_documents,
+    _is_heading,
+    _is_repeated_header,
+    _clean_line,
+    _get_heading_level,
+    _word_overlap,
+    _split_long_text,
+    _clean_page_text,
+)
 
 def make_document(pages: tuple[str, ...]) -> ExtractedDocument:
     return ExtractedDocument(
@@ -128,3 +135,198 @@ def test_subsection_chunk_retains_parent_heading():
 
     assert "4. Employee Responsibilities" in subsection.text
     assert subsection.section_heading == "4.1 Confidentiality"
+
+
+def test_clean_line_normalizes_whitespace_and_control_characters():
+    result = _clean_line("  Hello\u00a0world\x00\t again  ")
+
+    assert result == "Hello world again"
+
+
+def test_get_heading_level():
+    assert _get_heading_level("1. Purpose") == 1
+    assert _get_heading_level("4.1 Confidentiality") == 2
+    assert _get_heading_level("4.1.2 Data Handling") == 3
+    assert _get_heading_level("Normal paragraph") == 0
+
+
+def test_word_overlap_returns_complete_words():
+    result = _word_overlap(
+        "The company follows documented recruitment procedures",
+        35,
+    )
+
+    assert result == "documented recruitment procedures"
+    assert len(result) <= 35
+
+
+def test_word_overlap_handles_non_positive_limit():
+    assert _word_overlap("Some text", 0) == ""
+    assert _word_overlap("Some text", -5) == ""
+
+
+def test_split_long_text_splits_at_sentence_boundaries():
+    pieces = _split_long_text(
+        "First sentence. Second sentence.",
+        20,
+    )
+
+    assert pieces == [
+        "First sentence.",
+        "Second sentence.",
+    ]
+
+
+def test_split_long_text_splits_at_word_boundaries():
+    pieces = _split_long_text(
+        "alpha beta gamma delta",
+        10,
+    )
+
+    assert pieces == ["alpha beta", "gamma", "delta"]
+    assert all(len(piece) <= 10 for piece in pieces)
+
+
+def test_split_long_text_handles_extremely_long_words():
+    pieces = _split_long_text(
+        "abcdefghijkl",
+        5,
+    )
+
+    assert pieces == ["abcde", "fghij", "kl"]
+
+
+def test_split_long_text_rejects_invalid_limit():
+    import pytest
+
+    with pytest.raises(ValueError):
+        _split_long_text("Some text", 0)
+
+
+def test_clean_page_text_removes_headers_and_preserves_paragraphs():
+    result = _clean_page_text(
+        "NORTHSTAR RETAIL PVT. LTD. INTERNAL DOCUMENT\n"
+        "First wrapped line\n"
+        "continues here.\n"
+        "\n"
+        "Northstar Retail Pvt. Ltd. | Controlled Document Page 2\n"
+        "Second paragraph."
+    )
+
+    assert result == [
+        "First wrapped line continues here.",
+        "Second paragraph.",
+    ]
+
+
+def test_chunk_documents_processes_multiple_documents():
+    documents = [
+        make_document(("1. Purpose\nFirst document content.",)),
+        ExtractedDocument(
+            document_id="TEST-002",
+            filename="second.pdf",
+            department="finance",
+            source_path="second.pdf",
+            page_count=1,
+            pages=("1. Scope\nSecond document content.",),
+        ),
+    ]
+
+    chunks = chunk_documents(documents)
+
+    assert len(chunks) == 2
+    assert chunks[0].document_id == "TEST-001"
+    assert chunks[1].document_id == "TEST-002"
+
+
+def test_chunk_document_rejects_invalid_max_chars():
+    import pytest
+
+    document = make_document(("Some content.",))
+
+    with pytest.raises(ValueError, match="max_chars"):
+        chunk_document(document, max_chars=0)
+
+
+def test_chunk_document_rejects_invalid_overlap():
+    import pytest
+
+    document = make_document(("Some content.",))
+
+    with pytest.raises(ValueError, match="overlap_chars"):
+        chunk_document(document, max_chars=100, overlap_chars=100)
+
+
+def test_section_boundaries_prevent_overlap():
+    document = make_document((
+        "1. Recruitment\n"
+        "Recruitment procedures must be documented and approved.\n"
+        "2. Selection\n"
+        "Selection procedures must follow documented criteria.",
+    ))
+
+    chunks = chunk_document(
+        document,
+        max_chars=80,
+        overlap_chars=20,
+    )
+
+    recruitment = next(c for c in chunks if "Recruitment procedures" in c.text)
+    selection = next(c for c in chunks if "Selection procedures" in c.text)
+
+    assert recruitment.section_heading == "1. Recruitment"
+    assert selection.section_heading == "2. Selection"
+    assert "Recruitment procedures" not in selection.text
+
+
+def test_heading_without_body_is_preserved():
+    document = make_document((
+        "1. Introduction\n"
+        "2. Scope\n"
+        "This policy applies to all departments.",
+    ))
+
+    chunks = chunk_document(document)
+
+    assert any("1. Introduction" in chunk.text for chunk in chunks)
+    assert any("2. Scope" in chunk.text for chunk in chunks)
+
+
+def test_final_heading_without_body_is_preserved():
+    document = make_document((
+        "1. Introduction\n"
+        "This policy introduces the requirements.\n"
+        "2. Appendix",
+    ))
+
+    chunks = chunk_document(document)
+
+    assert any(
+        chunk.text == "2. Appendix"
+        for chunk in chunks
+    )
+
+
+def test_chunk_index_is_sequential():
+    document = make_document((
+        "1. Recruitment\n"
+        + ("Recruitment procedures must be documented. " * 15),
+    ))
+
+    chunks = chunk_document(
+        document,
+        max_chars=100,
+        overlap_chars=10,
+    )
+
+    assert [chunk.chunk_index for chunk in chunks] == list(range(len(chunks)))
+
+
+def test_empty_document_returns_no_chunks():
+    document = make_document(("", "", ""))
+
+    assert chunk_document(document) == []
+
+
+def test_chunk_documents_returns_empty_for_empty_input():
+    assert chunk_documents([]) == []

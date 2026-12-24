@@ -14,5 +14,5 @@ class SupervisorAgent:
             raise ValueError("Question cannot be empty.")
 
         return await self.graph.ainvoke({
-            "question": question,
+            "question": question.strip(),
         })

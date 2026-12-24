@@ -1,6 +1,6 @@
 
 from dataclasses import dataclass
-
+from langsmith import traceable
 from opspilot.rag.database import get_rag_connection
 from opspilot.rag.embeddings import EmbeddingModel
 
@@ -32,11 +32,7 @@ def retrieve_chunks(
     if top_k <= 0:
         raise ValueError("top_k must be greater than zero.")
 
-    # Diversity parameters must either both be provided or both omitted.
-    if (candidate_pool_size is None) :
-        raise ValueError(
-            "candidate_pool_size must be provided together."
-        )
+    
 
     diversified = candidate_pool_size is not None
 
@@ -155,7 +151,7 @@ def retrieve_chunks(
     ]
 
 
-
+@traceable(name="Retrieve Candidates", run_type="retriever")
 def retrieve_candidates(
     question: str,
     embedding_model: EmbeddingModel | None = None,
@@ -221,7 +217,7 @@ def retrieve_candidates(
         for row in rows
     ]
 
-
+@traceable(name="Rerank Chunks", run_type="chain")
 def retrieve_reranked_chunks(
     question: str,
     embedding_model: EmbeddingModel | None = None,

@@ -10,6 +10,11 @@ class AnalystState(TypedDict, total=False):
     # Planning
     analysis_mode: Literal["sql_only", "sql_python"]
     analysis_plan: str
+    visualization_required: bool
+    visualization_type: Literal[
+        "bar", "line", "area", "scatter", "histogram",
+        "boxplot", "heatmap", "pie", "treemap", "composed",
+    ] | None
 
     # Database schema and SQL
     schema: dict[str, Any]
@@ -21,6 +26,9 @@ class AnalystState(TypedDict, total=False):
     python_prompt: str
     python_code: str
     python_result: dict[str, Any]
+
+    # Visualization output
+    visualization: dict[str, Any] | None
 
     # Final response
     final_answer: str
