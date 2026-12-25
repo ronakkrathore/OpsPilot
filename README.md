@@ -318,5 +318,12 @@ Deployment hardening and documentation are ongoing.
 
 ---
 
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Evaluation](docs/evaluation.md)
+- [Observability](docs/observability.md)
+- [Deployment](docs/deployment.md)
+
 *Built as a practical exploration of multi-agent orchestration, retrieval-augmented generation, evaluation, and enterprise operations intelligence.*
 
